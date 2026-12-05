@@ -2,6 +2,12 @@
 
 An Astro, TypeScript, and Tailwind CSS portfolio covering software projects, undergraduate team research, and planned Bicol socioeconomic analytics.
 
+## Live Website
+
+[Visit my professional portfolio](https://johnpatrick1518-chi.vercel.app)
+
+Deployed on Vercel. The current release showcases my software projects, professional background, technical skills, and undergraduate research overview.
+
 ## Run locally
 
 Use Node.js 26.x and npm. In Windows PowerShell:
