@@ -1,0 +1,33 @@
+<button
+  data-theme-toggle
+  type="button"
+  hidden
+  aria-pressed="false"
+  class="min-h-11 cursor-pointer rounded-lg border border-heading px-3 text-sm font-medium text-heading hover:bg-surface"
+>
+  Dark mode
+</button>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+  const root = document.documentElement;
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const isDark = () => root.dataset.theme === "dark" || (!root.dataset.theme && system.matches);
+
+  if (button) {
+    const syncToggle = () => button.setAttribute("aria-pressed", String(isDark()));
+    syncToggle();
+    system.addEventListener("change", syncToggle);
+    button.addEventListener("click", () => {
+      const theme = isDark() ? "light" : "dark";
+      root.dataset.theme = theme;
+      syncToggle();
+      try {
+        localStorage.setItem("portfolio-theme", theme);
+      } catch {
+        // The override still works for this page.
+      }
+    });
+    button.hidden = false;
+  }
+</script>

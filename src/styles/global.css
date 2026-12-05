@@ -1,0 +1,65 @@
+@import "tailwindcss" source(none);
+@source "../";
+
+@theme inline {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-heading: var(--heading);
+  --color-copy: var(--copy);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-action: var(--action);
+  --color-on-action: var(--on-action);
+  --color-divider: var(--divider);
+  --container-frame: 70rem;
+  --container-reading: 70ch;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --canvas: light-dark(#fff, #0f172a);
+    --surface: light-dark(#f1f5f9, #1e293b);
+    --heading: light-dark(#142b45, #f8fafc);
+    --copy: light-dark(#475569, #cbd5e1);
+    --muted: light-dark(#475569, #94a3b8);
+    --accent: #94a3b8;
+    --action: light-dark(#142b45, #e2e8f0);
+    --on-action: light-dark(#fff, #142b45);
+    --divider: light-dark(#cbd5e1, #475569);
+    --focus: var(--heading);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-base text-copy;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--heading);
+    line-height: 1.2;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+}

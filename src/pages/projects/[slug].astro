@@ -1,0 +1,58 @@
+---
+import type { GetStaticPaths } from "astro";
+import Gallery from "../../components/Gallery.astro";
+import { projectCategories, projects } from "../../data/projects";
+import { signalGallery } from "../../data/visual-evidence";
+import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
+
+export const getStaticPaths = (() =>
+  projects.map((project) => ({ params: { slug: project.slug }, props: { project } }))) satisfies GetStaticPaths;
+
+const { project } = Astro.props;
+const sections = project.details && [
+  { heading: "Problem", text: project.details.problem },
+  { heading: "Approach", text: project.details.approach },
+  { heading: "Role", text: "Specific individual responsibilities are pending owner confirmation." },
+  { heading: "Evidence", text: project.details.evidence },
+  { heading: "Limitations", text: project.details.limitation },
+  { heading: "Takeaway", text: project.details.takeaway },
+];
+---
+
+<CaseStudyLayout
+  title={project.title}
+  category={projectCategories[project.category]}
+  status={project.status}
+  summary={project.summary}
+  repoUrl={project.repoUrl}
+  readingTools={Boolean(sections)}
+>
+  {
+    project.tags.length > 0 && (
+      <section aria-labelledby="stack-title">
+        <h2 id="stack-title" class="text-xl font-semibold">Technologies</h2>
+        <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-2 font-mono text-sm text-muted">
+          {project.tags.map((tag) => <li>{tag}</li>)}
+        </ul>
+      </section>
+    )
+  }
+  {
+    sections ? (
+      <div class="mt-7 grid gap-6 border-t border-divider pt-6">
+        {sections.map(({ heading, text }) => (
+          <section aria-labelledby={`detail-${heading.toLowerCase()}`}>
+            <h2 id={`detail-${heading.toLowerCase()}`} class="text-xl font-semibold">{heading}</h2>
+            <p class="mt-2">{text}</p>
+          </section>
+        ))}
+      </div>
+    ) : (
+      <section aria-labelledby="details-title" class="rounded-xl border border-divider bg-surface p-5">
+        <h2 id="details-title" class="text-xl font-semibold">Research plan</h2>
+        <p class="mt-2">The broader study is planned. A local pilot checks official census data for Bicol’s six provinces. Employment and poverty use different sources and will be assessed separately before any comparison is published.</p>
+      </section>
+    )
+  }
+  {project.slug === "signal" && <Gallery {...signalGallery} />}
+</CaseStudyLayout>

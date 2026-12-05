@@ -1,0 +1,12 @@
+.astro/
+.npm-cache/
+.env
+.env.*
+dist/
+dist-local-draft/
+private-research/
+research-data/
+KENNY_CASE_STUDY.md
+public/images/kenny/
+public/documents/
+analysis/

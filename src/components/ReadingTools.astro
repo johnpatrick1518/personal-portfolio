@@ -1,0 +1,46 @@
+<div data-reading-progress hidden aria-hidden="true" class="reading-progress bg-divider">
+  <span class="bg-action"></span>
+</div>
+<a href="#case-title" class="mt-10 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-heading underline">
+  Back to top <span aria-hidden="true">↑</span>
+</a>
+
+<style>
+  .reading-progress {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 5;
+    block-size: 3px;
+    pointer-events: none;
+  }
+
+  .reading-progress span {
+    display: block;
+    block-size: 100%;
+    transform: scaleX(var(--reading-progress, 0));
+    transform-origin: left center;
+  }
+</style>
+
+<script>
+  for (const indicator of document.querySelectorAll<HTMLElement>("[data-reading-progress]")) {
+    const article = indicator.closest("article");
+    if (!article) continue;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const rect = article.getBoundingClientRect();
+      const distance = rect.height - window.innerHeight;
+      indicator.hidden = distance <= 0;
+      if (distance <= 0) return;
+      const fraction = Math.min(1, Math.max(0, -rect.top / distance));
+      indicator.style.setProperty("--reading-progress", String(fraction));
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("pageshow", schedule);
+    new ResizeObserver(schedule).observe(article);
+    update();
+  }
+</script>

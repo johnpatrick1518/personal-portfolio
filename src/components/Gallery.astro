@@ -1,0 +1,95 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  note: string;
+  images: readonly {
+    src: string;
+    width: number;
+    height: number;
+    title: string;
+    alt: string;
+  }[];
+}
+
+const { id, title, note, images } = Astro.props;
+---
+
+<section data-gallery aria-labelledby={`${id}-title`} class="mt-8">
+  <h2 id={`${id}-title`} class="text-xl font-semibold">{title}</h2>
+  <p id={`${id}-note`} class="mt-2 text-sm text-muted">{note}</p>
+  <ul class="mt-4 grid gap-4 sm:grid-cols-2">
+    {
+      images.map((image) => (
+        <li class="min-w-0">
+          <figure class="h-full rounded-lg border border-divider bg-surface">
+            <a href={image.src} data-gallery-image data-title={image.title} class="block rounded-lg p-2 text-sm font-semibold text-heading underline">
+              <img
+                src={image.src}
+                width={image.width}
+                height={image.height}
+                loading="lazy"
+                decoding="async"
+                alt={image.alt}
+                class="aspect-[4/3] w-full rounded-md bg-canvas object-contain"
+              />
+              <span class="mt-2 flex min-h-11 items-center gap-2 px-1">
+                View {image.title} <span aria-hidden="true">↗</span>
+              </span>
+            </a>
+          </figure>
+        </li>
+      ))
+    }
+  </ul>
+  <dialog
+    data-gallery-dialog
+    aria-labelledby={`${id}-dialog-title`}
+    aria-describedby={`${id}-note`}
+    class="m-auto max-h-[90dvh] w-[min(94vw,70rem)] overflow-auto rounded-xl border border-divider bg-canvas p-4 text-copy backdrop:bg-black/70"
+  >
+    <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
+      <h3 id={`${id}-dialog-title`} data-gallery-title class="text-lg font-semibold">{title}</h3>
+      <form method="dialog">
+        <button autofocus class="min-h-11 cursor-pointer rounded-lg border border-heading px-3 text-sm font-semibold text-heading hover:bg-surface">Close</button>
+      </form>
+    </div>
+    <div data-gallery-preview></div>
+    <a data-gallery-original class="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-heading underline">Open original image</a>
+  </dialog>
+</section>
+
+<script>
+  for (const gallery of document.querySelectorAll("[data-gallery]")) {
+    const dialog = gallery.querySelector<HTMLDialogElement>("[data-gallery-dialog]");
+    const title = dialog?.querySelector<HTMLElement>("[data-gallery-title]");
+    const preview = dialog?.querySelector<HTMLElement>("[data-gallery-preview]");
+    const original = dialog?.querySelector<HTMLAnchorElement>("[data-gallery-original]");
+    if (!dialog || typeof dialog.showModal !== "function" || !title || !preview || !original) continue;
+
+    let trigger: HTMLAnchorElement | undefined;
+    for (const link of gallery.querySelectorAll<HTMLAnchorElement>("[data-gallery-image]")) {
+      link.addEventListener("click", (event) => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const thumbnail = link.querySelector("img");
+        if (!thumbnail) return;
+        event.preventDefault();
+        trigger = link;
+        const image = new Image(thumbnail.naturalWidth || Number(thumbnail.getAttribute("width")),
+          thumbnail.naturalHeight || Number(thumbnail.getAttribute("height")));
+        image.alt = thumbnail.alt;
+        image.className = "mx-auto h-auto max-h-[70dvh] max-w-full object-contain";
+        image.src = link.href;
+        preview.replaceChildren(image);
+        title.textContent = link.dataset.title ?? "Screenshot";
+        original.href = link.href;
+        dialog.showModal();
+      });
+    }
+    dialog.addEventListener("close", () => {
+      preview.replaceChildren();
+      trigger?.focus();
+      trigger = undefined;
+    });
+  }
+</script>

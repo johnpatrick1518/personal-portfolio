@@ -1,0 +1,124 @@
+---
+import ThemeToggle from "./ThemeToggle.astro";
+
+const links = [
+  { label: "Home", href: "/" },
+  { label: "Projects", href: "/projects" },
+  { label: "Research", href: "/research/kenny" },
+  { label: "About", href: "/#about" },
+  { label: "Contact", href: "/#contact" },
+];
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+
+<header data-site-header class="border-b border-divider">
+  <div class="header-row mx-auto max-w-frame gap-4 px-4 py-4 sm:px-6">
+    <a href="/" aria-label="JP. home" class="brand px-1 font-mono text-xl font-bold text-heading">JP.</a>
+    <button
+      data-menu-toggle
+      hidden
+      type="button"
+      aria-controls="site-nav"
+      aria-expanded="false"
+      class="menu-toggle min-h-11 cursor-pointer rounded-lg border border-heading px-3 text-sm font-medium text-heading hover:bg-surface"
+    >
+      Menu
+    </button>
+    <nav id="site-nav" aria-label="Primary" class="site-nav">
+      <ul class="nav-links">
+        {
+          links.map(({ label, href }) => (
+            <li>
+              <a
+                href={href}
+                aria-current={href === pathname ? "page" : href === "/projects" && pathname.startsWith("/projects/") ? "location" : undefined}
+                class="flex min-h-11 items-center rounded-lg px-2 text-sm font-medium text-heading hover:bg-surface hover:underline aria-[current=page]:underline aria-[current=location]:underline"
+              >
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="theme"><ThemeToggle /></div>
+  </div>
+</header>
+
+<style>
+  .header-row {
+    display: grid;
+    grid-template-areas: "brand menu theme" "nav nav nav";
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+  }
+
+  .brand { grid-area: brand; justify-self: start; }
+  .menu-toggle { grid-area: menu; }
+  .theme { grid-area: theme; }
+  .site-nav { grid-area: nav; }
+
+  [data-enhanced] .menu-toggle[aria-expanded="false"] + .site-nav {
+    display: none;
+  }
+
+  @media (min-width: 48rem) {
+    .header-row {
+      grid-template-areas: "brand nav theme";
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    [data-enhanced] .menu-toggle[aria-expanded="false"] + .site-nav {
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+  const header = document.querySelector("[data-site-header]");
+  const toggle = header?.querySelector("[data-menu-toggle]");
+  const nav = header?.querySelector("#site-nav");
+  const desktop = matchMedia("(min-width: 48rem)");
+
+  if (header && toggle && nav) {
+    const expanded = () => toggle.getAttribute("aria-expanded") === "true";
+    const setExpanded = (open) => toggle.setAttribute("aria-expanded", String(open));
+
+    toggle.addEventListener("click", () => setExpanded(!expanded()));
+    header.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !desktop.matches && expanded()) {
+        event.preventDefault();
+        setExpanded(false);
+        toggle.focus();
+      }
+    });
+    nav.addEventListener("click", (event) => {
+      const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+      if (desktop.matches || !(link instanceof HTMLAnchorElement)) return;
+      if (link.pathname !== location.pathname || !link.hash) return;
+      const section = document.getElementById(link.hash.slice(1));
+      if (!section) return;
+      setExpanded(false);
+      section.focus({ preventScroll: true });
+      if (document.activeElement !== section) toggle.focus();
+    });
+    desktop.addEventListener("change", ({ matches }) => {
+      // Keep the focused desktop link visible when crossing into the mobile layout.
+      setExpanded(!matches && nav.contains(document.activeElement));
+    });
+
+    header.dataset.enhanced = "";
+    toggle.hidden = false;
+  }
+  })();
+</script>

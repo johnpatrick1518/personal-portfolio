@@ -1,0 +1,25 @@
+---
+import { profile } from "../data/profile";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title={`Résumé | ${profile.name}`} description={`Résumé page for ${profile.name}.`}>
+  <section class="mx-auto max-w-frame px-4 py-12 sm:px-6 md:py-16" aria-labelledby="resume-title">
+    <div class="max-w-reading">
+      <h1 id="resume-title" class="text-4xl font-semibold tracking-tight sm:text-5xl">Résumé</h1>
+      <p class="mt-4 text-lg">{profile.name}</p>
+      <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+        <a
+          href="/documents/resume.pdf"
+          download="John-Patrick-Panoy-Resume.pdf"
+          class="inline-flex min-h-11 items-center gap-2 rounded-lg bg-action px-4 py-2 text-sm font-semibold text-on-action hover:underline"
+        >
+          Download résumé (PDF) <span aria-hidden="true">↓</span>
+        </a>
+        <a href={profile.linkedIn} class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-heading underline">
+          View LinkedIn profile <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

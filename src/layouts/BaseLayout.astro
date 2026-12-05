@@ -1,0 +1,63 @@
+---
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
+import "../styles/global.css";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+const pathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const excluded = ["/404", "/404.html", "/research/kenny"].includes(pathname);
+const canonical = Astro.site && !excluded ? new URL(pathname, Astro.site).href : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      try {
+        const savedTheme = localStorage.getItem("portfolio-theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch {
+        // CSS follows the system preference when storage is unavailable.
+      }
+    </script>
+    {description && <meta name="description" content={description} />}
+    {canonical
+      ? <link rel="canonical" href={canonical} />
+      : <meta name="robots" content="noindex, nofollow" />}
+    <title>{title}</title>
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a class="skip-link rounded-lg bg-canvas px-4 py-2 font-semibold text-heading" href="#main-content">
+      Skip to content
+    </a>
+    <Header />
+    <main id="main-content" tabindex="-1" class="grow">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    z-index: 10;
+    inset-block-start: 0.5rem;
+    inset-inline-start: 0.5rem;
+  }
+
+  .skip-link:not(:focus) {
+    clip-path: inset(50%);
+  }
+</style>

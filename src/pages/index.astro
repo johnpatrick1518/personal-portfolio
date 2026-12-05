@@ -1,0 +1,203 @@
+---
+import ProjectCard from "../components/ProjectCard.astro";
+import portraitUrl from "../../public/images/portrait.webp?url";
+import { profile } from "../data/profile";
+import { selectedProjects } from "../data/projects";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const skills = [
+  { area: "Programming & web", tools: "Python, FastAPI" },
+  { area: "Computer vision", tools: "OpenCV, MediaPipe, YOLOv8" },
+  { area: "Data & tooling", tools: "SQL, SQLite, Git" },
+];
+const interests = ["AI", "Computer vision", "Data analytics", "Robotics", "Applied computing"];
+---
+
+<BaseLayout
+  title={`${profile.name} | Computer Science Portfolio`}
+  description="Portfolio of John Patrick D. Panoy, a computer science student interested in AI, research and development, and data science."
+>
+  <section
+    aria-labelledby="hero-title"
+    class="hero mx-auto grid max-w-frame items-center gap-8 px-4 py-12 sm:px-6 md:gap-10 md:py-20 lg:gap-16 lg:py-24"
+  >
+    <div>
+      <p class="eyebrow">Portfolio</p>
+      <h1 id="hero-title" class="mt-3 font-semibold tracking-tight">{profile.name}</h1>
+      <p class="mt-4 max-w-reading text-lg font-medium text-heading sm:text-xl">{profile.headline}</p>
+      <p class="mt-4 max-w-reading">
+        I build software demos and prototypes to explore how computer vision and data can solve practical problems.
+      </p>
+      <div class="mt-7 flex flex-wrap items-center gap-3">
+        <a class="cta bg-action text-on-action" href="#selected-work">
+          See selected work <span aria-hidden="true">↓</span>
+        </a>
+        <a class="cta border border-heading text-heading hover:bg-surface" href="#contact">Get in touch</a>
+      </div>
+    </div>
+
+    <img
+      src={portraitUrl}
+      width="500"
+      height="600"
+      alt="John Patrick D. Panoy wearing a Camarines Sur Polytechnic Colleges uniform"
+      fetchpriority="high"
+      class="mx-auto aspect-[5/6] h-auto w-full max-w-72 rounded-xl border border-divider bg-surface object-cover sm:max-w-80 md:mr-0 lg:max-w-92"
+    />
+  </section>
+
+  <section id="about" aria-labelledby="about-title" tabindex="-1" class="border-t border-divider">
+    <div class="section-frame grid gap-6 md:grid-cols-[1fr_2fr] md:gap-10">
+      <h2 id="about-title">About me</h2>
+      <div class="max-w-reading">
+        <p>
+          I’m a fourth-year BS Computer Science student at Camarines Sur Polytechnic Colleges
+          (2023–2027 expected). My coursework and projects have given me practical experience
+          building prototypes and working with computer vision, web tools, and data.
+        </p>
+        <p class="mt-3">This portfolio was built with AI-assisted development.</p>
+        <h3 class="mt-6 text-base font-semibold">Research interests</h3>
+        <ul class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
+          {interests.map((interest) => <li>{interest}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="kenny" aria-labelledby="kenny-title" tabindex="-1" class="border-t border-divider bg-surface">
+    <div class="section-frame">
+      <div class="grid gap-6 rounded-xl border border-divider bg-canvas p-6 sm:p-8 md:grid-cols-[1fr_2fr] md:gap-10 lg:p-10">
+        <div>
+          <p class="eyebrow">Featured team research</p>
+          <h2 id="kenny-title" class="mt-3">Kenny</h2>
+        </div>
+        <div class="max-w-reading">
+          <p class="text-lg font-medium text-heading">An undergraduate team project on indoor waste collection robotics.</p>
+          <p class="mt-3">
+            The full case study is pending team disclosure and owner publication approval.
+            Kenny Gesture Lab is a separate software demo, not an evaluation of the robot.
+          </p>
+          <a href="/research/kenny" class="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-heading underline">
+            Research overview <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="selected-work" aria-labelledby="work-title" tabindex="-1" class="border-t border-divider">
+    <div class="section-frame">
+      <h2 id="work-title">Selected work</h2>
+      <p class="mt-3 max-w-reading">Software demos, a monitoring dashboard, and a planned data analysis project.</p>
+      <ul class="mt-7 grid gap-4 md:grid-cols-3">
+        {selectedProjects.map((project) => <li class="min-w-0"><ProjectCard project={project} /></li>)}
+      </ul>
+      <a href="/projects" class="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-heading underline">
+        All projects <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-title" tabindex="-1" class="border-t border-divider">
+    <div class="section-frame">
+      <h2 id="skills-title">Skills</h2>
+      <p class="mt-3 max-w-reading">Tools I’ve used in coursework and projects.</p>
+      <dl class="mt-6 grid gap-4 border-t border-divider pt-5 sm:grid-cols-3">
+        {
+          skills.map(({ area, tools }) => (
+            <div>
+              <dt class="font-semibold text-heading">{area}</dt>
+              <dd class="mt-1 text-sm">{tools}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title" tabindex="-1" class="border-t border-divider bg-surface">
+    <div class="section-frame grid gap-8 md:grid-cols-[1fr_1fr] md:items-start">
+      <div>
+        <h2 id="contact-title">Contact</h2>
+        <p class="mt-3 max-w-reading">Connect with me on LinkedIn or explore my work on GitHub.</p>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <a class="cta bg-action text-on-action" href={profile.linkedIn}>LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="cta border border-heading text-heading hover:bg-canvas" href={profile.github}>GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <aside aria-labelledby="ojt-title" class="rounded-xl border border-divider bg-canvas p-6">
+        <p class="eyebrow">Internship target · 2027</p>
+        <h3 id="ojt-title" class="mt-2 text-xl font-semibold">On-the-job training (OJT)</h3>
+        <p class="mt-3">February–March 2027 · On-site · Minimum 162 hours</p>
+        <p class="mt-2">Target roles: R&amp;D Computing Assistant and Data Scientist/Analyst.</p>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  h1 {
+    font-size: clamp(2rem, 1.1rem + 3.5vw, 4rem);
+    text-wrap: balance;
+  }
+
+  h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  .eyebrow {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .section-frame {
+    inline-size: min(100%, 70rem);
+    margin-inline: auto;
+    padding: 3rem 1rem;
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-block-size: 2.75rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .cta:hover {
+    text-decoration: underline;
+  }
+
+  section[id] {
+    scroll-margin-block-start: 1rem;
+  }
+
+  section[id]:focus-visible {
+    outline-offset: -3px;
+  }
+
+  @media (min-width: 40rem) {
+    .section-frame {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .hero {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+
+    .section-frame {
+      padding-block: 4rem;
+    }
+  }
+</style>

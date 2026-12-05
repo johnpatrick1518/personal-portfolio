@@ -1,0 +1,19 @@
+---
+import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
+import KennyDetails from "virtual:kenny-details";
+---
+
+<CaseStudyLayout
+  title="Kenny"
+  category="Undergraduate team research"
+  status="Disclosure pending"
+  summary="A team research project on indoor waste collection robotics."
+  back={{ href: "/", label: "Home" }}
+  readingTools
+>
+  <KennyDetails />
+  <p class="mt-6">
+    <a href="/projects/kenny-gesture-lab" class="font-semibold text-heading underline">Kenny Gesture Lab</a>
+    is a separate software demo. Its predictions are not an evaluation of the physical prototype.
+  </p>
+</CaseStudyLayout>
