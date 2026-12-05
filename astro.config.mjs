@@ -2,6 +2,7 @@ import { writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
+import vercel from "@astrojs/vercel";
 
 const localDraft = process.env.KENNY_LOCAL_DRAFT === "1";
 if (localDraft && (process.env.VERCEL || process.env.CI)) {
@@ -21,6 +22,9 @@ if (requestedSite && !localDraft && (!process.env.VERCEL_ENV || process.env.VERC
 export default defineConfig({
   site,
   output: "static",
+  adapter: vercel({
+    webAnalytics: { enabled: true },
+  }),
   outDir: localDraft ? "./dist-local-draft" : "./dist",
   server: { host: "127.0.0.1" },
   // Keep staged public/ files out of the dev server and build until asset review.
