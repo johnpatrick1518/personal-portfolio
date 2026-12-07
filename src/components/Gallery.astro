@@ -9,6 +9,8 @@ interface Props {
     height: number;
     title: string;
     alt: string;
+    caption?: string;
+    preview?: { path: string; width: number; height: number };
   }[];
 }
 
@@ -25,9 +27,9 @@ const { id, title, note, images } = Astro.props;
           <figure class="h-full rounded-lg border border-divider bg-surface">
             <a href={image.src} data-gallery-image data-title={image.title} class="block rounded-lg p-2 text-sm font-semibold text-heading underline">
               <img
-                src={image.src}
-                width={image.width}
-                height={image.height}
+                src={image.preview?.path ?? image.src}
+                width={image.preview?.width ?? image.width}
+                height={image.preview?.height ?? image.height}
                 loading="lazy"
                 decoding="async"
                 alt={image.alt}
@@ -37,6 +39,7 @@ const { id, title, note, images } = Astro.props;
                 View {image.title} <span aria-hidden="true">↗</span>
               </span>
             </a>
+            {image.caption && <figcaption class="px-3 pb-3 text-sm text-muted">{image.caption}</figcaption>}
           </figure>
         </li>
       ))

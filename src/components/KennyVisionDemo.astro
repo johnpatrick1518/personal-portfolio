@@ -1,0 +1,28 @@
+<fieldset class="vision">
+  <legend class="lab-eyebrow">Illustrative frame input</legend>
+  <label><input type="radio" name="kenny-vision" value="clear" checked /> Clear frame</label>
+  <label><input type="radio" name="kenny-vision" value="sample" /> Sample shape</label>
+  <figure>
+    <svg viewBox="0 0 600 270" fill="none" aria-hidden="true">
+      <rect width="600" height="270" rx="16" fill="var(--canvas)" />
+      <g stroke="var(--control-border)" stroke-width="2"><path d="M65 87V44h55m360 0h55v43m0 96v43h-55m-360 0H65v-43" /><path d="M300 38v194M83 135h434" stroke-dasharray="3 8" /></g>
+      <g class="sample" stroke="var(--heading)" stroke-width="2">
+        <path d="m300 94 44 30-14 52h-60l-14-52z" fill="var(--elevated)" />
+        <rect x="226" y="67" width="148" height="133" rx="5" stroke-dasharray="6 5" />
+      </g>
+    </svg>
+    <figcaption>Illustrative computer vision interaction — no live inference or physical robot control.</figcaption>
+  </figure>
+  <p class="vision-output"><strong>Example output:</strong> <span class="clear-output">No object marker shown.</span><span class="sample-output">A box marks the selected geometric sample.</span></p>
+</fieldset>
+<style>
+  legend { margin-bottom: .65rem; }
+  label { display: inline-flex; align-items: center; gap: .5rem; min-block-size: 2.75rem; margin: 0 .35rem .45rem 0; padding-inline: .75rem; border: 1px solid var(--control-border); border-radius: var(--radius-pill); cursor: pointer; font-size: .85rem; }
+  label:has(input:checked) { background: var(--elevated); color: var(--heading); }
+  input { accent-color: var(--action); }
+  svg { display: block; width: 100%; border: 1px solid var(--divider); border-radius: .75rem; }
+  figcaption, .vision-output { margin-block-start: .6rem; font-size: .85rem; }
+  .sample, .sample-output { display: none; }
+  .vision:has(input[value="sample"]:checked) .clear-output { display: none; }
+  .vision:has(input[value="sample"]:checked) :is(.sample, .sample-output) { display: inline; }
+</style>

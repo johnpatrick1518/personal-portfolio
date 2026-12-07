@@ -1,25 +1,45 @@
 ---
 import { profile } from "../data/profile";
+import RollButton from "../components/RollButton.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout title={`Résumé | ${profile.name}`} description={`Résumé page for ${profile.name}.`}>
-  <section class="mx-auto max-w-frame px-4 py-12 sm:px-6 md:py-16" aria-labelledby="resume-title">
-    <div class="max-w-reading">
-      <h1 id="resume-title" class="text-4xl font-semibold tracking-tight sm:text-5xl">Résumé</h1>
-      <p class="mt-4 text-lg">{profile.name}</p>
-      <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
-        <a
-          href="/documents/resume.pdf"
-          download="John-Patrick-Panoy-Resume.pdf"
-          class="inline-flex min-h-11 items-center gap-2 rounded-lg bg-action px-4 py-2 text-sm font-semibold text-on-action hover:underline"
-        >
-          Download résumé (PDF) <span aria-hidden="true">↓</span>
-        </a>
-        <a href={profile.linkedIn} class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-heading underline">
-          View LinkedIn profile <span aria-hidden="true">↗</span>
-        </a>
+<BaseLayout title={`Résumé | ${profile.name}`} description={`Public résumé and academic profile for ${profile.name}.`}>
+  <section class="editorial-hero" aria-labelledby="resume-title">
+    <div class="lab-frame editorial-split">
+      <div class="editorial-copy">
+        <p class="lab-eyebrow">JP. / Professional resources</p>
+        <h1 id="resume-title" class="editorial-title">Résumé</h1>
+        <p class="editorial-lead">{profile.name} · Computer Science student exploring AI, computer vision, research and development, and data analytics.</p>
+        <div class="editorial-actions">
+          <RollButton label="Download public résumé (PDF)" href="/documents/resume.pdf" download="John-Patrick-Panoy-Resume.pdf" icon="down" />
+          <RollButton label="Open public PDF" href="/documents/resume.pdf" variant="secondary" icon="up-right" />
+        </div>
       </div>
+      <section class="lab-card resume-record" aria-labelledby="record-title">
+        <p class="lab-eyebrow">Academic record / Overview</p>
+        <h2 id="record-title">Bachelor of Science in Computer Science</h2>
+        <p>Camarines Sur Polytechnic Colleges</p>
+        <p>2023–2027 expected</p>
+        <div class="availability">
+          <p class="lab-eyebrow">Internship availability</p>
+          <p>February or March 2027 · On-site · Minimum 162 OJT hours</p>
+        </div>
+      </section>
+    </div>
+  </section>
+  <section class="lab-frame py-12 md:py-20" aria-labelledby="profiles-title">
+    <p class="lab-eyebrow">Further reading</p>
+    <h2 id="profiles-title" class="my-2 text-3xl font-semibold">Work and profiles.</h2>
+    <div class="editorial-actions">
+      <RollButton label="Projects" href="/projects" variant="secondary" icon="right" />
+      <RollButton label="GitHub" href={profile.github} variant="text" icon="up-right" />
+      <RollButton label="LinkedIn" href={profile.linkedIn} variant="text" icon="up-right" />
     </div>
   </section>
 </BaseLayout>
+<style>
+  .resume-record { padding: clamp(1.15rem,4vw,2.5rem); background: var(--surface); }
+  .resume-record h2 { margin-block: .7rem .6rem; font: 600 clamp(1.45rem,3vw,2.25rem)/1.14 var(--font-display); }
+  .availability { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--divider); }
+</style>

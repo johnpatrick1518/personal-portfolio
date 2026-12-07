@@ -4,6 +4,7 @@
 @theme inline {
   --font-sans: "Inter Variable", system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --font-display: "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;
   --color-canvas: var(--canvas);
   --color-surface: var(--surface);
   --color-heading: var(--heading);
@@ -13,23 +14,56 @@
   --color-action: var(--action);
   --color-on-action: var(--on-action);
   --color-divider: var(--divider);
-  --container-frame: 70rem;
+  --color-elevated: var(--elevated);
+  --color-control: var(--control-border);
+  --container-frame: 80rem;
   --container-reading: 70ch;
 }
 
 @layer base {
   :root {
     color-scheme: light;
-    --canvas: light-dark(#fff, #0f172a);
-    --surface: light-dark(#f1f5f9, #1e293b);
-    --heading: light-dark(#142b45, #f8fafc);
-    --copy: light-dark(#475569, #cbd5e1);
-    --muted: light-dark(#475569, #94a3b8);
-    --accent: #94a3b8;
-    --action: light-dark(#142b45, #e2e8f0);
-    --on-action: light-dark(#fff, #142b45);
-    --divider: light-dark(#cbd5e1, #475569);
+    --canvas: light-dark(#fafafa, #080808);
+    --surface: light-dark(#f2f2f2, #111111);
+    --elevated: light-dark(#e7e7e7, #191919);
+    --heading: light-dark(#101010, #fafafa);
+    --copy: light-dark(#333333, #d4d4d4);
+    --muted: light-dark(#555555, #a3a3a3);
+    --accent: var(--muted);
+    --action: light-dark(#101010, #fafafa);
+    --on-action: light-dark(#fafafa, #080808);
+    --divider: light-dark(#d4d4d4, #292929);
+    --control-border: light-dark(#757575, #777777);
     --focus: var(--heading);
+    --gutter: clamp(1rem, 4vw, 3rem);
+    --section-space: clamp(4rem, 10vw, 5rem);
+    --radius-card: clamp(0.75rem, 1.7vw, 1.5rem);
+    --radius-pill: 999px;
+    --page-heading: clamp(2.5rem, 1.5rem + 4vw, 6rem);
+    --section-heading: clamp(2rem, 1.35rem + 2.75vw, 4.5rem);
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --motion-fast: 180ms;
+    --motion-normal: 300ms;
+    --motion-slow: 700ms;
+    --reveal-distance: 24px;
+    --reveal-stagger: 100ms;
+    --header-offset: 5.5rem;
+  }
+
+  @media (min-width: 64rem) {
+    :root { --section-space: clamp(6rem, 9vw, 9rem); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --motion-fast: 0ms;
+      --motion-normal: 0ms;
+      --motion-slow: 0ms;
+      --reveal-distance: 0px;
+      --reveal-stagger: 0ms;
+    }
+    *, *::before, *::after { scroll-behavior: auto !important; }
   }
 
   @media (prefers-color-scheme: dark) {
@@ -51,6 +85,7 @@
   h2,
   h3 {
     color: var(--heading);
+    font-family: var(--font-display);
     line-height: 1.2;
   }
 
@@ -61,5 +96,98 @@
   :focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 3px;
+  }
+
+  :target, :focus-visible {
+    scroll-margin-block-start: var(--header-offset);
+  }
+}
+
+@layer components {
+  .lab-frame {
+    inline-size: min(calc(100% - 2 * var(--gutter)), var(--container-frame));
+    margin-inline: auto;
+  }
+
+  .lab-section { padding-block: var(--section-space); }
+  .lab-reading { max-inline-size: var(--container-reading); }
+  .lab-card { border: 1px solid var(--divider); border-radius: var(--radius-card); }
+
+  .lab-eyebrow {
+    color: var(--muted);
+    font: 500 0.75rem/1.5 var(--font-mono);
+    letter-spacing: 0.085em;
+    text-transform: uppercase;
+  }
+
+  .lab-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .lab-tags li {
+    padding: .22rem .5rem;
+    border: 1px solid var(--divider);
+    border-radius: var(--radius-pill);
+    color: var(--muted);
+    font: .68rem/1.45 var(--font-mono);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal][data-entered] {
+    animation: lab-reveal var(--motion-slow) var(--ease-out) calc(var(--reveal-index, 0) * var(--reveal-stagger)) both;
+  }
+  @keyframes lab-reveal {
+    from { opacity: 0; transform: translateY(var(--reveal-distance)); }
+  }
+  [data-reveal][data-entered]:has(a, button, summary, input) { animation-name: lab-control-reveal; }
+  @keyframes lab-control-reveal { from { opacity: .7; } }
+  [data-reveal]:has(:focus-visible) { animation: none; }
+}
+
+/* Use browser-managed document navigation: no router, hydration, or JS interception. */
+@media (prefers-reduced-motion: no-preference) {
+  #main-content { view-transition-name: lab-content; }
+  [data-site-header] { view-transition-name: lab-header; }
+  ::view-transition-group(lab-content) { animation: none; }
+  ::view-transition-group(lab-header) { z-index: 2; }
+  ::view-transition-group(root),
+  ::view-transition-group(lab-header),
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-old(lab-header),
+  ::view-transition-new(lab-header) { animation: none; }
+  ::view-transition-old(root),
+  ::view-transition-old(lab-header) { visibility: hidden; }
+  ::view-transition-old(lab-content),
+  ::view-transition-new(lab-content) { mix-blend-mode: normal; }
+  ::view-transition-old(lab-content) { animation: lab-page-out 380ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  ::view-transition-new(lab-content) { animation: lab-page-in 380ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+}
+
+@keyframes lab-page-out {
+  55%, 100% { opacity: 0; transform: translateY(-5px); }
+}
+@keyframes lab-page-in {
+  0%, 30% { opacity: 0; transform: translateY(8px); }
+}
+
+@layer components {
+  .editorial-hero {
+    padding-block: clamp(3rem, 6vw, 6.5rem);
+    border-block-end: 1px solid var(--divider);
+    background-image: repeating-linear-gradient(0deg, transparent 0 63px, var(--divider) 63px 64px);
+  }
+  .editorial-copy { min-inline-size: 0; max-inline-size: 64ch; background: var(--canvas); }
+  .editorial-title {
+    margin-block: .75rem;
+    color: var(--heading);
+    font: 650 clamp(2.65rem, 7.7vw, 7.4rem)/.94 var(--font-display);
+    letter-spacing: -.065em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .editorial-lead { max-inline-size: 55ch; color: var(--copy); font-size: clamp(1.05rem, 2vw, 1.35rem); line-height: 1.5; }
+  .editorial-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-block-start: 1.25rem; }
+  .editorial-split { display: grid; align-items: center; gap: clamp(1.4rem, 5vw, 5rem); }
+  @media (min-width: 50rem) {
+    .editorial-split { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
   }
 }

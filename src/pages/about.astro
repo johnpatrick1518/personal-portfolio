@@ -1,0 +1,85 @@
+---
+import RollButton from "../components/RollButton.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import portrait from "../../public/images/portrait.webp?url";
+import { processStages } from "../data/lab";
+import { profile } from "../data/profile";
+import { projects, projectPath } from "../data/projects";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const areas = ["Artificial Intelligence", "Computer Vision", "Research and Development", "Data Science and Analytics", "Robotics", "Embedded Systems"];
+const selected = projects.filter(({ slug }) => ["kenny-gesture-lab", "signal", "esp32-joystick"].includes(slug));
+---
+<BaseLayout title={`About | ${profile.name}`} description="Academic background, technical interests, undergraduate team research, and internship availability for John Patrick D. Panoy.">
+  <header class="editorial-hero">
+    <div class="lab-frame editorial-split">
+      <div class="editorial-copy">
+        <p class="lab-eyebrow">JP. / Academic profile</p>
+        <h1 class="editorial-title">{profile.name}</h1>
+        <p class="editorial-lead">Computer Science student exploring intelligent systems through research, experimentation, and engineering.</p>
+        <div class="editorial-actions">
+          <RollButton label="View Résumé" href="/resume" icon="up-right" />
+          <RollButton label="Explore Work" href="/projects" variant="secondary" icon="right" />
+        </div>
+      </div>
+      <figure class="about-portrait lab-card">
+        <img src={portrait} width="500" height="600" alt="John Patrick D. Panoy wearing a Camarines Sur Polytechnic Colleges uniform" fetchpriority="high" />
+        <figcaption class="lab-eyebrow">JP. / Academic portrait</figcaption>
+      </figure>
+    </div>
+  </header>
+  <div class="lab-frame lab-section profile-content">
+    <section aria-labelledby="academic">
+      <SectionHeading id="academic" number="01" eyebrow="Academic background" title="Learning by building." />
+      <p class="degree">Bachelor of Science in Computer Science</p>
+      <p>Camarines Sur Polytechnic Colleges · 2023–2027 expected</p>
+      <p class="mt-3">My coursework and projects explore practical questions in computer vision, data, robotics, and applied computing.</p>
+    </section>
+    <aside class="lab-card profile-card" aria-labelledby="availability">
+      <p class="lab-eyebrow">Internship availability</p>
+      <h2 id="availability" class="degree">February or March 2027</h2>
+      <p>On-site · Minimum 162 OJT hours</p>
+      <p class="mt-3">Target roles: R&amp;D Computing Assistant and Data Scientist/Analyst.</p>
+    </aside>
+    <section aria-labelledby="interests">
+      <SectionHeading id="interests" number="02" eyebrow="Technical interests" title="What I explore." />
+      <ul class="lab-tags mt-4">{areas.map((area) => <li>{area}</li>)}</ul>
+      <ul class="work-links mt-5">
+        {selected.map((project) => <li>
+          <a href={projectPath(project.slug)}>{project.title}</a>
+          <p>{project.summary}</p>
+        </li>)}
+      </ul>
+    </section>
+    <section aria-labelledby="collaboration" class="lab-card profile-card">
+      <SectionHeading id="collaboration" number="03" eyebrow="Research collaboration" title="Built as a team." />
+      <p class="mt-4">KENNY is collaborative undergraduate research on indoor waste collection robotics. The public exhibition presents conceptual examples and does not assign individual thesis contributions.</p>
+      <div class="editorial-actions"><RollButton label="Explore KENNY" href="/research/kenny" icon="up-right" /></div>
+    </section>
+    <section aria-labelledby="approach">
+      <SectionHeading id="approach" number="04" eyebrow="Development approach" title="From question to evidence." />
+      <ol class="work-links mt-4">{processStages.map(({ title, description }) => <li><strong>{title}</strong><p>{description}</p></li>)}</ol>
+    </section>
+    <section aria-labelledby="resources" class="lab-card profile-card">
+      <SectionHeading id="resources" number="05" eyebrow="Professional resources" title="Explore the work." />
+      <div class="editorial-actions">
+        <RollButton label="Résumé" href="/resume" icon="right" />
+        <RollButton label="Project archive" href="/projects" variant="secondary" icon="right" />
+        <RollButton label="GitHub" href={profile.github} variant="text" icon="up-right" />
+        <RollButton label="LinkedIn" href={profile.linkedIn} variant="text" icon="up-right" />
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+<style>
+  .about-portrait { width: min(100%, 21rem); justify-self: center; overflow: clip; background: var(--surface); }
+  .about-portrait img { width: 100%; height: auto; display: block; aspect-ratio: 5 / 6; filter: grayscale(1); }
+  figcaption { padding: .7rem 1rem; }
+  .profile-content { display: grid; align-items: start; gap: clamp(1.4rem,5vw,4rem); }
+  .profile-card { padding: clamp(1rem,3.5vw,2rem); background: var(--surface); }
+  .degree { margin-block: .8rem .4rem; color: var(--heading); font: 600 clamp(1.2rem,2.4vw,1.65rem)/1.2 var(--font-display); }
+  .work-links li { padding-block: .65rem; border-block-end: 1px solid var(--divider); }
+  .work-links a { color: var(--heading); text-decoration: underline; font-weight: 600; }
+  .work-links p { margin-top: .25rem; }
+  @media (min-width: 50rem) { .profile-content { grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr); } }
+</style>

@@ -1,0 +1,32 @@
+---
+import Gallery from "./Gallery.astro";
+import { approvedKennyMedia } from "../data/kenny-public";
+interface Props { placement: "hero" | "application" | "gallery" }
+const { placement } = Astro.props;
+const items = approvedKennyMedia.filter((item) => item.placement === placement);
+const photos = items.flatMap((item) => item.type === "image" ? [{
+  src: item.path, preview: item.thumbnail, width: item.width, height: item.height, alt: item.alt,
+  title: item.title, caption: `${item.caption} — ${item.provenance}`,
+}] : []);
+---
+{items.length ? (
+  <div class="approved-media">
+    {photos.length > 0 && <Gallery id={`kenny-${placement}-media`} title="Approved research images" note="Published with clearance. See the captions for provenance." images={photos} />}
+    {items.map((item) => item.type === "video" && (
+      <figure>
+        <video controls preload="none" poster={item.poster} width={item.width} height={item.height} aria-label={item.title}>
+          <source src={item.path} />
+          <track kind="captions" src={item.captions} srclang="en" label="English" default />
+          <a href={item.path}>Open the video</a>
+        </video>
+        <figcaption>{item.title} — {item.caption} — {item.provenance}</figcaption>
+        <details><summary>Video transcript</summary><p>{item.transcript}</p></details>
+      </figure>
+    ))}
+  </div>
+) : <slot />}
+<style>
+  .approved-media { display: grid; gap: 1rem; padding: 1rem; }
+  video { max-inline-size: 100%; height: auto; }
+  figcaption { margin-block: .6rem; }
+</style>

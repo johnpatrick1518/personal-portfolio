@@ -1,16 +1,26 @@
 ---
 import { profile } from "../data/profile";
+import RollButton from "../components/RollButton.astro";
+import TechnicalArt from "../components/TechnicalArt.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout title={`Page not found | ${profile.name}`} description="The requested portfolio page could not be found.">
-  <div class="mx-auto max-w-frame px-4 py-12 sm:px-6 md:py-16">
-    <p class="font-mono text-sm text-muted">Error 404</p>
-    <h1 class="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">Page not found</h1>
-    <p class="mt-4">The page may have moved, or the address may be incorrect.</p>
-    <div class="mt-4 flex flex-wrap gap-x-5">
-      <a href="/" class="inline-flex min-h-11 items-center text-sm font-semibold text-heading underline">Back to home</a>
-      <a href="/projects" class="inline-flex min-h-11 items-center text-sm font-semibold text-heading underline">Browse projects</a>
+  <section class="editorial-hero" aria-labelledby="error-title">
+    <div class="lab-frame editorial-split">
+      <div class="editorial-copy">
+        <p class="lab-eyebrow">404 / Signal lost</p>
+        <h1 id="error-title" class="editorial-title">Page not found</h1>
+        <p class="editorial-lead">The requested page could not be located. It may have moved, or the address may be incorrect.</p>
+        <div class="editorial-actions">
+          <RollButton label="Return Home" href="/" icon="right" />
+          <RollButton label="Explore Work" href="/projects" icon="up-right" variant="secondary" />
+        </div>
+      </div>
+      <div class="lab-card bg-surface px-6 py-5" aria-hidden="true">
+        <p class="lab-eyebrow">Diagnostic / Undelivered</p>
+        <TechnicalArt motif="signal" />
+      </div>
     </div>
-  </div>
+  </section>
 </BaseLayout>

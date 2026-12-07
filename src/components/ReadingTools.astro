@@ -9,7 +9,7 @@
   .reading-progress {
     position: fixed;
     inset: 0 0 auto;
-    z-index: 5;
+    z-index: 45;
     block-size: 3px;
     pointer-events: none;
   }
@@ -26,6 +26,8 @@
   for (const indicator of document.querySelectorAll<HTMLElement>("[data-reading-progress]")) {
     const article = indicator.closest("article");
     if (!article) continue;
+    const listeners = new AbortController();
+    const { signal } = listeners;
     let frame = 0;
     const update = () => {
       frame = 0;
@@ -37,10 +39,16 @@
       indicator.style.setProperty("--reading-progress", String(fraction));
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    window.addEventListener("pageshow", schedule);
-    new ResizeObserver(schedule).observe(article);
+    window.addEventListener("scroll", schedule, { passive: true, signal });
+    window.addEventListener("resize", schedule, { signal });
+    window.addEventListener("pageshow", schedule, { signal });
+    const observer = new ResizeObserver(schedule);
+    observer.observe(article);
+    window.addEventListener("pagehide", ({ persisted }) => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      if (!persisted) { observer.disconnect(); listeners.abort(); }
+    }, { signal });
     update();
   }
 </script>

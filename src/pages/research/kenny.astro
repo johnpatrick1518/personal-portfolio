@@ -1,19 +1,94 @@
 ---
-import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import KennyArchitecture from "../../components/KennyArchitecture.astro";
+import KennyMedia from "../../components/KennyMedia.astro";
+import KennyRobot from "../../components/KennyRobot.astro";
+import KennySystemTabs from "../../components/KennySystemTabs.astro";
+import Reveal from "../../components/Reveal.astro";
+import RollButton from "../../components/RollButton.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import { approvedKennyMedia, kenny } from "../../data/kenny-public";
 import KennyDetails from "virtual:kenny-details";
+const hasGallery = approvedKennyMedia.some(({ placement }) => placement === "gallery");
 ---
 
-<CaseStudyLayout
-  title="Kenny"
-  category="Undergraduate team research"
-  status="Disclosure pending"
-  summary="A team research project on indoor waste collection robotics."
-  back={{ href: "/", label: "Home" }}
-  readingTools
->
-  <KennyDetails />
-  <p class="mt-6">
-    <a href="/projects/kenny-gesture-lab" class="font-semibold text-heading underline">Kenny Gesture Lab</a>
-    is a separate software demo. Its predictions are not an evaluation of the physical prototype.
-  </p>
-</CaseStudyLayout>
+<BaseLayout title="KENNY | Undergraduate Team Research" description={kenny.introduction}>
+  <section class="exhibit-hero" aria-labelledby="kenny-title">
+    <div class="lab-frame hero-grid">
+      <div class="entrance hero-copy">
+        <a class="lab-eyebrow back-link" href="/#kenny">← Back to the lab</a>
+        <p class="lab-eyebrow marker">Research / Exhibit 01</p>
+        <h1 id="kenny-title">{kenny.name}<span aria-hidden="true">.</span></h1>
+        <p class="exhibit-line">{kenny.headline}</p>
+        <p>{kenny.introduction}</p>
+        <p class="lab-eyebrow affiliation">{kenny.institution} / Team research</p>
+        <RollButton label="Explore the system" href="#system" icon="down" />
+      </div>
+      <div class="entrance stage lab-card">
+        <KennyMedia placement="hero"><KennyRobot /></KennyMedia>
+      </div>
+    </div>
+  </section>
+
+  <section id="system" class="lab-frame lab-section" aria-labelledby="system-title">
+    <Reveal class="exhibit-intro">
+      <SectionHeading id="system-title" eyebrow="01 / System exploration" title="Explore the system." description="Four interactive exhibits explain general robotics concepts. They are not live demonstrations or a reproduction of the research setup." />
+    </Reveal>
+    <KennySystemTabs />
+  </section>
+
+  <section class="exhibit-band" aria-labelledby="integration-title">
+    <div class="lab-frame lab-section integration">
+      <Reveal>
+        <SectionHeading id="integration-title" eyebrow="02 / Conceptual integration" title="A system, not a single model." description="A robot can combine observation, computation, interaction, and motion. This diagram explains those roles without describing KENNY’s implementation." />
+      </Reveal>
+      <Reveal delay={1}><KennyArchitecture /></Reveal>
+    </div>
+  </section>
+
+  {hasGallery && <section class="lab-frame lab-section" aria-labelledby="gallery-title">
+    <SectionHeading id="gallery-title" eyebrow="Research media" title="Approved prototype media." />
+    <KennyMedia placement="gallery" />
+  </section>}
+
+  <section class="lab-frame lab-section credits" aria-labelledby="credits-title">
+    <Reveal>
+      <SectionHeading id="credits-title" eyebrow="03 / Research attribution" title="Built as a team." />
+      <p class="research-title">{kenny.researchTitle}</p>
+      <p>KENNY is collaborative undergraduate research at {kenny.institution}. This exhibit does not attribute individual thesis contributions.</p>
+    </Reveal>
+    <div class="disclosure">
+      <KennyDetails />
+      <p><a href="/projects/kenny-gesture-lab">Kenny Gesture Lab</a> is a separate software demo. Its predictions are not an evaluation of the physical prototype.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .exhibit-hero { border-block-end: 1px solid var(--divider); background: repeating-linear-gradient(0deg, transparent 0 63px, var(--divider) 63px 64px), var(--canvas); }
+  .hero-grid { display: grid; gap: clamp(1.5rem,4vw,3rem); align-items: center; padding-block: clamp(2.5rem,7vw,6.5rem); }
+  .hero-copy { justify-self: start; padding: .55rem .7rem .55rem 0; background: var(--canvas); max-width: 100%; }
+  .back-link { display: inline-flex; min-block-size: 2.75rem; align-items: center; text-decoration: underline; }
+  .marker { margin-block: .9rem .65rem; }
+  h1 { color: var(--heading); font: 650 clamp(4.4rem,12vw,10rem)/.84 var(--font-display); letter-spacing: -.095em; }
+  h1 span { color: var(--muted); }
+  .exhibit-line { margin-block: .85rem .55rem; color: var(--heading); font: 600 clamp(1.45rem,3.5vw,3rem)/1.04 var(--font-display); letter-spacing: -.035em; }
+  .affiliation { margin-block: .75rem 1.25rem; }
+  .stage { overflow: clip; }
+  .exhibit-intro { margin-bottom: clamp(1.25rem,4vw,2.8rem); }
+  .exhibit-band { border-block: 1px solid var(--divider); background: var(--surface); }
+  .integration, .credits { display: grid; align-items: start; gap: clamp(1rem,4.5vw,4rem); }
+  .research-title { margin-block: .9rem .8rem; color: var(--heading); }
+  .disclosure > p { margin-top: .9rem; }
+  .disclosure a { color: var(--heading); text-decoration: underline; }
+  @media(min-width: 56rem) {
+    .hero-grid { grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); }
+    .integration { grid-template-columns: minmax(0,.78fr) minmax(0,1.22fr); }
+    .credits { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  }
+  @media(prefers-reduced-motion: no-preference) {
+    .entrance { animation: hero-arrival var(--motion-slow) var(--ease-out) both; }
+    .stage { animation-delay: 100ms; }
+    @keyframes hero-arrival { from { opacity: .85; transform: translateY(5px); } }
+  }
+</style>

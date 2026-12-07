@@ -1,203 +1,248 @@
 ---
-import ProjectCard from "../components/ProjectCard.astro";
 import portraitUrl from "../../public/images/portrait.webp?url";
+import Accordion from "../components/Accordion.astro";
+import HeroVisual from "../components/HeroVisual.astro";
+import KennyRobot from "../components/KennyRobot.astro";
+import Marquee from "../components/Marquee.astro";
+import Odometer from "../components/Odometer.astro";
+import ProcessWave from "../components/ProcessWave.astro";
+import ProjectShowcase from "../components/ProjectShowcase.astro";
+import Reveal from "../components/Reveal.astro";
+import RollButton from "../components/RollButton.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import SpecializationCard from "../components/SpecializationCard.astro";
+import TechnicalArt from "../components/TechnicalArt.astro";
+import { faq, interests, journalTopics, milestones, specializations, technologies } from "../data/lab";
+import { kenny } from "../data/kenny-public";
 import { profile } from "../data/profile";
-import { selectedProjects } from "../data/projects";
 import BaseLayout from "../layouts/BaseLayout.astro";
-
-const skills = [
-  { area: "Programming & web", tools: "Python, FastAPI" },
-  { area: "Computer vision", tools: "OpenCV, MediaPipe, YOLOv8" },
-  { area: "Data & tooling", tools: "SQL, SQLite, Git" },
-];
-const interests = ["AI", "Computer vision", "Data analytics", "Robotics", "Applied computing"];
 ---
 
 <BaseLayout
   title={`${profile.name} | Computer Science Portfolio`}
-  description="Portfolio of John Patrick D. Panoy, a computer science student interested in AI, research and development, and data science."
+  description="Portfolio of John Patrick D. Panoy, a computer science student exploring AI, computer vision, data analytics, robotics, and applied computing."
 >
-  <section
-    aria-labelledby="hero-title"
-    class="hero mx-auto grid max-w-frame items-center gap-8 px-4 py-12 sm:px-6 md:gap-10 md:py-20 lg:gap-16 lg:py-24"
-  >
-    <div>
-      <p class="eyebrow">Portfolio</p>
-      <h1 id="hero-title" class="mt-3 font-semibold tracking-tight">{profile.name}</h1>
-      <p class="mt-4 max-w-reading text-lg font-medium text-heading sm:text-xl">{profile.headline}</p>
-      <p class="mt-4 max-w-reading">
-        I build software demos and prototypes to explore how computer vision and data can solve practical problems.
-      </p>
-      <div class="mt-7 flex flex-wrap items-center gap-3">
-        <a class="cta bg-action text-on-action" href="#selected-work">
-          See selected work <span aria-hidden="true">↓</span>
-        </a>
-        <a class="cta border border-heading text-heading hover:bg-surface" href="#contact">Get in touch</a>
-      </div>
-    </div>
-
-    <img
-      src={portraitUrl}
-      width="500"
-      height="600"
-      alt="John Patrick D. Panoy wearing a Camarines Sur Polytechnic Colleges uniform"
-      fetchpriority="high"
-      class="mx-auto aspect-[5/6] h-auto w-full max-w-72 rounded-xl border border-divider bg-surface object-cover sm:max-w-80 md:mr-0 lg:max-w-92"
-    />
-  </section>
-
-  <section id="about" aria-labelledby="about-title" tabindex="-1" class="border-t border-divider">
-    <div class="section-frame grid gap-6 md:grid-cols-[1fr_2fr] md:gap-10">
-      <h2 id="about-title">About me</h2>
-      <div class="max-w-reading">
-        <p>
-          I’m a fourth-year BS Computer Science student at Camarines Sur Polytechnic Colleges
-          (2023–2027 expected). My coursework and projects have given me practical experience
-          building prototypes and working with computer vision, web tools, and data.
-        </p>
-        <p class="mt-3">This portfolio was built with AI-assisted development.</p>
-        <h3 class="mt-6 text-base font-semibold">Research interests</h3>
-        <ul class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-muted">
-          {interests.map((interest) => <li>{interest}</li>)}
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="kenny" aria-labelledby="kenny-title" tabindex="-1" class="border-t border-divider bg-surface">
-    <div class="section-frame">
-      <div class="grid gap-6 rounded-xl border border-divider bg-canvas p-6 sm:p-8 md:grid-cols-[1fr_2fr] md:gap-10 lg:p-10">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="lab-frame lab-section hero-grid">
+      <div class="hero-copy">
+        <Reveal><p class="lab-eyebrow hero-label"><span aria-hidden="true"></span>JP. / Personal research laboratory</p></Reveal>
+        <Reveal delay={1}><h1 id="hero-title"><span>Curiosity.</span> <span>Computation.</span> <span>Creation.</span></h1></Reveal>
+        <Reveal delay={2}>
+          <p class="hero-statement">Exploring intelligent systems through research, experimentation, and engineering.</p>
+          <p class="identity">{profile.name} <span aria-hidden="true">/</span> Computer Science student</p>
+        </Reveal>
         <div>
-          <p class="eyebrow">Featured team research</p>
-          <h2 id="kenny-title" class="mt-3">Kenny</h2>
-        </div>
-        <div class="max-w-reading">
-          <p class="text-lg font-medium text-heading">An undergraduate team project on indoor waste collection robotics.</p>
-          <p class="mt-3">
-            The full case study is pending team disclosure and owner publication approval.
-            Kenny Gesture Lab is a separate software demo, not an evaluation of the robot.
-          </p>
-          <a href="/research/kenny" class="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-heading underline">
-            Research overview <span aria-hidden="true">→</span>
-          </a>
+          <div class="actions">
+            <RollButton label="Explore the Lab" href="#ecosystem" icon="down" />
+            <RollButton label="View Résumé" href="/resume" icon="up-right" variant="secondary" />
+          </div>
+          <p class="lab-eyebrow availability">Internship availability <span aria-hidden="true">/</span> February or March 2027</p>
         </div>
       </div>
+      <Reveal delay={2} class="hero-figure"><HeroVisual /></Reveal>
     </div>
   </section>
 
-  <section id="selected-work" aria-labelledby="work-title" tabindex="-1" class="border-t border-divider">
-    <div class="section-frame">
-      <h2 id="work-title">Selected work</h2>
-      <p class="mt-3 max-w-reading">Software demos, a monitoring dashboard, and a planned data analysis project.</p>
-      <ul class="mt-7 grid gap-4 md:grid-cols-3">
-        {selectedProjects.map((project) => <li class="min-w-0"><ProjectCard project={project} /></li>)}
-      </ul>
-      <a href="/projects" class="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-heading underline">
-        All projects <span aria-hidden="true">→</span>
-      </a>
+  <section id="ecosystem" tabindex="-1" aria-labelledby="ecosystem-title">
+    <div class="lab-frame lab-section">
+      <Reveal class="section-intro"><SectionHeading id="ecosystem-title" number="01" eyebrow="Technology ecosystem" title="Tools behind the experiments." description="A working toolkit for computer vision, web prototypes, data, and embedded experiments." /></Reveal>
+      <Reveal delay={1}>
+        <Marquee label="technology ecosystem" duration={36}>
+          <ul class="tool-list">{technologies.map((tool, i) => <li><span aria-hidden="true">0{i + 1}</span>{tool}</li>)}</ul>
+        </Marquee>
+      </Reveal>
     </div>
   </section>
 
-  <section id="skills" aria-labelledby="skills-title" tabindex="-1" class="border-t border-divider">
-    <div class="section-frame">
-      <h2 id="skills-title">Skills</h2>
-      <p class="mt-3 max-w-reading">Tools I’ve used in coursework and projects.</p>
-      <dl class="mt-6 grid gap-4 border-t border-divider pt-5 sm:grid-cols-3">
-        {
-          skills.map(({ area, tools }) => (
-            <div>
-              <dt class="font-semibold text-heading">{area}</dt>
-              <dd class="mt-1 text-sm">{tools}</dd>
-            </div>
-          ))
-        }
+  <section id="milestones" class="band" aria-labelledby="milestones-title">
+    <div class="lab-frame lab-section">
+      <Reveal class="section-intro"><SectionHeading id="milestones-title" number="02" eyebrow="Development milestones" title="Progress through experimentation." description="A snapshot of my academic progress, current project archive, and internship requirements." /></Reveal>
+      <dl class="metrics">
+        {milestones.map(({ value, label, note }, i) => (
+          <div class="metric lab-card" data-reveal style={`--reveal-index:${i}`}>
+            <dt>{label}</dt><dd class="metric-value"><Odometer value={value} /></dd><dd class="lab-eyebrow">{note}</dd>
+          </div>
+        ))}
       </dl>
+      <Reveal delay={1} class="interest-strip">
+        <p class="lab-eyebrow">Research interests</p>
+        <Marquee label="research interests" duration={40}>
+          <ul class="interest-list">{interests.map((interest) => <li>{interest}</li>)}</ul>
+        </Marquee>
+      </Reveal>
     </div>
   </section>
 
-  <section id="contact" aria-labelledby="contact-title" tabindex="-1" class="border-t border-divider bg-surface">
-    <div class="section-frame grid gap-8 md:grid-cols-[1fr_1fr] md:items-start">
-      <div>
-        <h2 id="contact-title">Contact</h2>
-        <p class="mt-3 max-w-reading">Connect with me on LinkedIn or explore my work on GitHub.</p>
-        <div class="mt-5 flex flex-wrap gap-3">
-          <a class="cta bg-action text-on-action" href={profile.linkedIn}>LinkedIn <span aria-hidden="true">↗</span></a>
-          <a class="cta border border-heading text-heading hover:bg-canvas" href={profile.github}>GitHub <span aria-hidden="true">↗</span></a>
-        </div>
+  <section id="kenny" tabindex="-1" aria-labelledby="kenny-title">
+    <div class="lab-frame lab-section">
+      <Reveal class="section-intro"><SectionHeading id="kenny-title" number="03" eyebrow="Flagship research" title={kenny.headline} /></Reveal>
+      <Reveal delay={1}>
+        <article class="kenny lab-card">
+          <div class="kenny-copy">
+            <p class="lab-eyebrow">Undergraduate team research</p>
+            <h3>{kenny.name}<span aria-hidden="true">.</span></h3>
+            <p class="lead">{kenny.introduction}</p>
+            <ul class="lab-tags" aria-label="Exhibition categories">{kenny.categories.map(({ label }) => <li>{label}</li>)}</ul>
+            <RollButton label="Explore KENNY" href="/research/kenny" icon="up-right" />
+          </div>
+          <div class="kenny-art"><KennyRobot variant="preview" /></div>
+        </article>
+      </Reveal>
+    </div>
+  </section>
+
+  <section id="skills" tabindex="-1" class="band" aria-labelledby="skills-title">
+    <div class="lab-frame lab-section">
+      <Reveal class="section-intro"><SectionHeading id="skills-title" number="04" eyebrow="Technical specializations" title="Where computation meets curiosity." description="Four areas I explore through coursework, software experiments, and team research." /></Reveal>
+      <div class="specialties">
+        {specializations.map((area, index) => <Reveal delay={index}><SpecializationCard area={area} index={index} /></Reveal>)}
       </div>
-      <aside aria-labelledby="ojt-title" class="rounded-xl border border-divider bg-canvas p-6">
-        <p class="eyebrow">Internship target · 2027</p>
-        <h3 id="ojt-title" class="mt-2 text-xl font-semibold">On-the-job training (OJT)</h3>
-        <p class="mt-3">February–March 2027 · On-site · Minimum 162 hours</p>
-        <p class="mt-2">Target roles: R&amp;D Computing Assistant and Data Scientist/Analyst.</p>
-      </aside>
+    </div>
+  </section>
+
+  <section id="process" aria-labelledby="process-title">
+    <div class="lab-frame lab-section split">
+      <Reveal class="section-intro"><SectionHeading id="process-title" number="05" eyebrow="Research process" title="From curiosity to creation." description="My approach to making a question testable, building around the evidence, and deciding what to try next." /></Reveal>
+      <Reveal delay={1}><ProcessWave /></Reveal>
+    </div>
+  </section>
+
+  <section id="about" tabindex="-1" class="band" aria-labelledby="about-title">
+    <div class="lab-frame lab-section about">
+      <Reveal class="portrait">
+        <figure class="lab-card">
+          <img src={portraitUrl} width="500" height="600" loading="lazy" decoding="async" alt="John Patrick D. Panoy wearing a Camarines Sur Polytechnic Colleges uniform" />
+          <figcaption class="lab-eyebrow">JP. / Academic profile</figcaption>
+        </figure>
+      </Reveal>
+      <div class="about-copy">
+        <Reveal class="section-intro"><SectionHeading id="about-title" number="06" eyebrow="About and research collaboration" title="John Patrick D. Panoy" /></Reveal>
+        <Reveal delay={1}>
+          <p class="lead">Bachelor of Science in Computer Science<br />Camarines Sur Polytechnic Colleges <span class="lab-eyebrow">/ 2023–2027 expected</span></p>
+          <p>I build prototypes to explore practical problems in computer vision, data analytics, robotics, and applied computing. KENNY is our undergraduate team research project on indoor waste collection robotics; this portfolio does not attribute individual thesis contributions.</p>
+          <p>This portfolio was built with AI-assisted development.</p>
+        </Reveal>
+        <Reveal delay={2}>
+          <aside class="internship lab-card" aria-labelledby="internship-title">
+            <p class="lab-eyebrow">Internship availability</p>
+            <h3 id="internship-title">February or March 2027</h3>
+            <p>On-site · Minimum 162 OJT hours</p>
+            <p>Target roles: R&amp;D Computing Assistant and Data Scientist/Analyst.</p>
+          </aside>
+        </Reveal>
+      </div>
+    </div>
+  </section>
+
+  <section id="selected-work" tabindex="-1" aria-labelledby="work-title">
+    <div class="lab-frame lab-section">
+      <Reveal class="section-intro archive-heading">
+        <SectionHeading id="work-title" number="07" eyebrow="Project archive" title="Experiments beyond the lab." description="Four existing software projects, with case studies that separate what was built from what has been verified." />
+        <RollButton label="All projects" href="/projects" icon="up-right" variant="secondary" />
+      </Reveal>
+      <Reveal delay={1}><ProjectShowcase /></Reveal>
+    </div>
+  </section>
+
+  <section id="journal" class="band" aria-labelledby="journal-title">
+    <div class="lab-frame lab-section">
+      <Reveal class="section-intro"><SectionHeading id="journal-title" number="08" eyebrow="Research journal" title="Notes from the lab." description="The journal is forthcoming. These are planned topics, not published articles." /></Reveal>
+      <div class="journal-grid">
+        {journalTopics.map(({ title, category, motif }, i) => (
+          <Reveal delay={i}>
+            <article class="journal-card lab-card">
+              <div class="journal-art"><TechnicalArt motif={motif} /></div>
+              <div class="journal-copy"><p class="lab-eyebrow">{category} / Planned topic</p><h3>{title}</h3></div>
+            </article>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="lab-frame lab-section split">
+      <Reveal class="section-intro"><SectionHeading id="faq-title" number="09" eyebrow="Frequently asked questions" title="Good questions." description="About my focus, availability, code, and what is public." /></Reveal>
+      <Reveal delay={1}><Accordion items={faq} /></Reveal>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  h1 {
-    font-size: clamp(2rem, 1.1rem + 3.5vw, 4rem);
-    text-wrap: balance;
+  main section:focus-visible { outline-offset: -3px; }
+  section { border-block-end: 1px solid var(--divider); }
+  .band { background: var(--surface); }
+  .hero {
+    background-image: linear-gradient(to right, var(--divider) 1px, transparent 1px), linear-gradient(to bottom, var(--divider) 1px, transparent 1px);
+    background-size: 7rem 7rem;
+    background-position: center;
   }
-
-  h2 {
-    font-size: 2rem;
-    font-weight: 600;
-    letter-spacing: -0.025em;
+  .hero-grid { display: grid; gap: clamp(2rem, 4vw, 4.5rem); align-items: center; }
+  .hero-copy { background: var(--canvas); box-shadow: 0 0 0 1rem var(--canvas); }
+  .hero-label { display: flex; gap: .6rem; align-items: center; }
+  .hero-label span { inline-size: .48rem; aspect-ratio: 1; border-radius: 50%; background: var(--heading); }
+  h1 { margin-block: clamp(.9rem, 2vw, 1.8rem); color: var(--heading); font: 650 clamp(2.65rem, 8.9vw, 8rem)/.87 var(--font-display); letter-spacing: -.085em; }
+  h1 span { display: block; }
+  h1 span:nth-child(2) { color: var(--muted); }
+  .hero-statement { max-width: 36ch; color: var(--heading); font-size: clamp(1rem, 1.55vw, 1.35rem); line-height: 1.45; }
+  .identity { margin-block-start: .8rem; font-size: .85rem; }
+  .identity span { margin-inline: .3rem; color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-block: 1.35rem .85rem; }
+  .availability { max-inline-size: 42ch; }
+  .section-intro { margin-block-end: clamp(1.4rem, 4vw, 3.35rem); }
+  .tool-list, .interest-list { display: flex; flex: 1; flex-wrap: wrap; gap: .65rem; }
+  .tool-list li, .interest-list li { display: flex; align-items: center; gap: .55rem; border: 1px solid var(--divider); white-space: nowrap; }
+  .tool-list li { padding: .85rem 1rem; flex: 1 0 auto; border-radius: .65rem; color: var(--heading); font: 650 clamp(1.06rem, 2vw, 1.65rem)/1.25 var(--font-display); }
+  .tool-list li span { color: var(--muted); font: .65rem/1 var(--font-mono); }
+  .interest-list li { padding: .5rem .7rem; border-radius: var(--radius-pill); font: .75rem/1.4 var(--font-mono); }
+  :global([data-running]) .tool-list, :global([data-running]) .interest-list { flex-wrap: nowrap; justify-content: space-between; }
+  .metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.5rem, 1.45vw, 1.15rem); }
+  .metric { display: flex; flex-direction: column; align-items: start; gap: .5rem; padding: clamp(.72rem, 2.25vw, 1.7rem); background: var(--canvas); }
+  .metric-value { order: -1; color: var(--heading); font: 550 clamp(2.45rem, 6vw, 6.2rem)/1 var(--font-display); letter-spacing: -.075em; }
+  .metric dt { color: var(--heading); font-size: clamp(.83rem, 1.5vw, 1.08rem); font-weight: 600; line-height: 1.3; }
+  .metric dd:last-child { margin-block-start: auto; font-size: .66rem; }
+  .interest-strip { margin-block-start: 1.1rem; padding-block: .8rem; border-block-start: 1px solid var(--divider); }
+  .kenny { display: grid; overflow: clip; background: var(--surface); }
+  .kenny-copy { padding: clamp(1.15rem, 4vw, 3.5rem); display: grid; justify-items: start; gap: .85rem; }
+  .kenny h3 { font: 650 clamp(4.1rem, 9vw, 9rem)/.85 var(--font-display); letter-spacing: -.09em; }
+  .kenny h3 span { color: var(--muted); }
+  .lead { color: var(--heading); font-size: clamp(1.05rem, 2vw, 1.45rem); line-height: 1.38; }
+  .kenny-art { display: grid; min-inline-size: 0; border-block-start: 1px solid var(--divider); }
+  .specialties, .journal-grid { display: grid; gap: 1rem; }
+  .split, .about { display: grid; gap: clamp(1rem, 4.5vw, 5rem); align-items: start; }
+  .split .section-intro, .about .section-intro { margin-block-end: 0; }
+  .about-copy { display: grid; gap: 1.15rem; }
+  .about-copy p + p { margin-block-start: .75rem; }
+  .portrait { max-width: 29rem; }
+  .portrait figure { position: relative; overflow: clip; margin: 0; background: var(--elevated); }
+  .portrait img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 6; object-fit: cover; filter: grayscale(1); transition: transform var(--motion-slow) var(--ease-out); }
+  .portrait figcaption { position: absolute; inset: auto 1rem 1rem auto; padding: .35rem .55rem; border-radius: .3rem; background: var(--canvas); }
+  .internship { padding: 1.1rem 1.25rem; background: var(--canvas); }
+  .internship h3 { margin-block: .4rem; font-size: 1.35rem; font-weight: 650; }
+  .archive-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem; }
+  .journal-card { height: 100%; overflow: clip; background: var(--canvas); }
+  .journal-art { aspect-ratio: 2.15; display: grid; place-items: center; overflow: clip; border-block-end: 1px solid var(--divider); background: var(--elevated); }
+  .journal-art :global(svg) { transition: transform var(--motion-normal) var(--ease-out); }
+  .journal-copy { padding: 1.1rem; }
+  .journal-copy h3 { margin-block-start: .55rem; font-size: clamp(1.13rem, 2vw, 1.6rem); font-weight: 600; }
+  @media (max-width: 44rem) { .about .portrait { grid-row: 2; } }
+  @media (min-width: 44rem) {
+    .about { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; }
+    .metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .specialties { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .journal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
-
-  .eyebrow {
-    color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+  @media (min-width: 56rem) {
+    .hero-grid { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); min-block-size: min(48rem, calc(100svh - 4.5rem)); }
+    h1 { font-size: clamp(3.3rem, 8.1vw, 8rem); }
+    .kenny { grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); }
+    .kenny-art { border-block-start: 0; border-inline-start: 1px solid var(--divider); }
+    .specialties { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .specialties > div { grid-column: span 7; }
+    .specialties > div:nth-child(2), .specialties > div:nth-child(3) { grid-column: span 5; }
+    .split { grid-template-columns: minmax(0, .77fr) minmax(0, 1.23fr); }
   }
-
-  .section-frame {
-    inline-size: min(100%, 70rem);
-    margin-inline: auto;
-    padding: 3rem 1rem;
-  }
-
-  .cta {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    min-block-size: 2.75rem;
-    padding: 0.5rem 1rem;
-    border-radius: 0.5rem;
-    font-size: 0.875rem;
-    font-weight: 600;
-  }
-
-  .cta:hover {
-    text-decoration: underline;
-  }
-
-  section[id] {
-    scroll-margin-block-start: 1rem;
-  }
-
-  section[id]:focus-visible {
-    outline-offset: -3px;
-  }
-
-  @media (min-width: 40rem) {
-    .section-frame {
-      padding-inline: 1.5rem;
-    }
-  }
-
-  @media (min-width: 48rem) {
-    .hero {
-      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    }
-
-    .section-frame {
-      padding-block: 4rem;
-    }
+  @media (prefers-reduced-motion: no-preference) {
+    .portrait:hover img, .journal-card:hover .journal-art :global(svg) { transform: scale(1.04); }
   }
 </style>

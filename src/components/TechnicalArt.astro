@@ -1,0 +1,38 @@
+---
+interface Props { motif: "vision" | "signal" | "embedded" | "layers" | "kenny" }
+const { motif } = Astro.props;
+---
+<svg class="technical-art" viewBox="0 0 360 180" fill="none" aria-hidden="true">
+  <g stroke="currentColor" stroke-opacity=".18"><path d="M0 90h360M180 0v180M30 30h300v120H30z" stroke-dasharray="3 5" /></g>
+  <g stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round">
+    {motif === "vision" && <>
+      <path d="M105 70V47h23m104 0h23v23m0 40v23h-23m-104 0h-23v-23" />
+      <path d="M117 90s28-34 63-34 63 34 63 34-28 34-63 34-63-34-63-34Z" />
+      <circle cx="180" cy="90" r="19" /><circle cx="180" cy="90" r="7" />
+    </>}
+    {motif === "signal" && <>
+      <path d="M72 49v88h232M78 113l32-10 23 13 26-34 23 11 29-48 27 53 24-19 32-13" />
+      <path stroke-opacity=".42" d="M78 123l32-1 23-8 26-6 23 12 29-20 27 2 24-16 32 9" />
+      {[110, 159, 211, 262].map((x, i) => <circle cx={x} cy={[103, 82, 45, 79][i]} r="3" fill="currentColor" />)}
+    </>}
+    {motif === "embedded" && <>
+      <rect x="132" y="42" width="96" height="96" rx="10" /><rect x="150" y="60" width="60" height="60" rx="5" />
+      <path d="M165 101h30m-15-15v30m-68-47h20m-20 21h20m-20 21h20m96-42h20m-20 21h20m-20 21h20M160 42V24m20 18V24m20 18V24m-40 114v18m20-18v18m20-18v18" />
+    </>}
+    {motif === "layers" && <>
+      <path d="m180 38 79 33-79 33-79-33zm-79 52 79 33 79-33m-158 19 79 33 79-33" />
+      <path opacity=".55" d="m152 71 28-12 28 12-28 12z" />
+    </>}
+    {motif === "kenny" && <>
+      <ellipse cx="180" cy="130" rx="116" ry="29" stroke-opacity=".4" />
+      <ellipse cx="180" cy="130" rx="83" ry="20" stroke-opacity=".38" stroke-dasharray="2 5" />
+      <path d="m112 101 27-43 71-14 43 34v40l-49 27-92-23z" fill="var(--surface)" />
+      <path d="m112 101 92 19 49-42m-49 42v25m-65-87 65 14 33-12m-33 12v48m-65-62-16 48m44-10 18 4m-56 13 54 11" />
+      <path d="m218 112 23-18v14l-23 17z" fill="currentColor" fill-opacity=".23" />
+      <path d="M84 89h21M74 89h4m182-32h21m6 0h4" stroke-dasharray="2 3" />
+    </>}
+  </g>
+</svg>
+<style>
+  .technical-art { display: block; width: 100%; height: auto; color: var(--copy); }
+</style>

@@ -1,6 +1,7 @@
 ---
 import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
+import "@fontsource-variable/space-grotesk";
 import "../styles/global.css";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
@@ -21,6 +22,12 @@ const canonical = Astro.site && !excluded ? new URL(pathname, Astro.site).href :
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <style is:inline>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition { navigation: auto; }
+      }
+    </style>
     <script is:inline>
       try {
         const savedTheme = localStorage.getItem("portfolio-theme");
@@ -30,6 +37,19 @@ const canonical = Astro.site && !excluded ? new URL(pathname, Astro.site).href :
       } catch {
         // CSS follows the system preference when storage is unavailable.
       }
+      // A browser may abandon a snapshot during rapid navigation or document teardown.
+      // Handle those native lifecycle rejections without intercepting navigation.
+      for (const name of ["pageswap", "pagereveal"]) {
+        window.addEventListener(name, (event) => {
+          const transition = event.viewTransition;
+          if (!transition) return;
+          for (const completion of [transition.ready, transition.finished, transition.updateCallbackDone]) {
+            completion.catch((error) => {
+              if (error?.name !== "AbortError" && error?.name !== "InvalidStateError") console.error(error);
+            });
+          }
+        });
+      }
     </script>
     {description && <meta name="description" content={description} />}
     {canonical
@@ -37,7 +57,7 @@ const canonical = Astro.site && !excluded ? new URL(pathname, Astro.site).href :
       : <meta name="robots" content="noindex, nofollow" />}
     <title>{title}</title>
   </head>
-  <body class="flex min-h-dvh flex-col">
+  <body id="top" class="flex min-h-dvh flex-col">
     <a class="skip-link rounded-lg bg-canvas px-4 py-2 font-semibold text-heading" href="#main-content">
       Skip to content
     </a>
@@ -45,14 +65,20 @@ const canonical = Astro.site && !excluded ? new URL(pathname, Astro.site).href :
     <main id="main-content" tabindex="-1" class="grow">
       <slot />
     </main>
-    <Footer />
+    <Footer numbered={pathname === "/"} />
   </body>
 </html>
 
+<script>
+  import { mountMotion } from "../scripts/motion";
+  const unmount = mountMotion();
+  window.addEventListener("pagehide", (event) => { if (!event.persisted) unmount(); });
+</script>
+
 <style>
   .skip-link {
-    position: absolute;
-    z-index: 10;
+    position: fixed;
+    z-index: 60;
     inset-block-start: 0.5rem;
     inset-inline-start: 0.5rem;
   }

@@ -5,6 +5,6 @@
       "virtual:kenny-details": ["./src/components/KennyDisclosure.astro"]
     }
   },
-  "include": [".astro/types.d.ts", "src/**/*", "private-research/**/*.astro"],
+  "include": [".astro/types.d.ts", "src/**/*", "astro.config.mjs", "playwright.config.mjs"],
   "exclude": ["dist", "dist-local-draft"]
 }

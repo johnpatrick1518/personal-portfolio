@@ -1,0 +1,41 @@
+<div class="route-demo" data-kenny-route>
+  <figure>
+    <svg viewBox="0 0 600 300" aria-hidden="true" fill="none">
+      <rect x="32" y="27" width="536" height="246" rx="16" fill="var(--canvas)" stroke="var(--control-border)" />
+      <g fill="var(--elevated)" stroke="var(--control-border)">
+        <rect x="157" y="115" width="98" height="120" rx="8" />
+        <rect x="322" y="57" width="55" height="113" rx="8" />
+        <rect x="437" y="174" width="93" height="65" rx="8" />
+      </g>
+      <g class="plan-grid" stroke="var(--divider)" stroke-dasharray="3 7"><path d="M32 95h536M32 218h536M110 27v246M295 27v246M407 27v246M550 27v246" /></g>
+      <path data-route-line d="M87 226 V96 Q87 81 102 81 H270 Q286 81 286 97 V181 Q286 196 302 196 H383 Q399 196 399 180 V104 Q399 90 416 90 H509" stroke="var(--heading)" stroke-width="2" stroke-dasharray="5 7" />
+      <circle cx="509" cy="90" r="12" stroke="var(--heading)" /><circle cx="509" cy="90" r="4" fill="var(--heading)" />
+      <circle data-route-marker cx="87" cy="226" r="8" fill="var(--heading)" stroke="var(--canvas)" stroke-width="2" />
+      <g fill="var(--copy)" font-family="monospace" font-size="17"><text x="64" y="253">START</text><text x="453" y="66">DESTINATION</text></g>
+    </svg>
+    <figcaption>Illustrative navigation visualization — not a live robot or trained policy execution.</figcaption>
+  </figure>
+  <p class="route-description">A predefined route bends around three obstacles and ends at a marked destination.</p>
+  <div data-route-controls hidden>
+    <div class="demo-actions">
+      <button type="button" data-route-play>Play route</button>
+      <button type="button" data-route-reset>Reset route</button>
+    </div>
+    <p role="status" data-route-status>Ready at start.</p>
+  </div>
+</div>
+<style>
+  figure { display: grid; gap: .65rem; }
+  svg { display: block; width: 100%; border-radius: .75rem; background: var(--surface); }
+  figcaption, .route-description { font-size: .85rem; }
+  .route-description { margin-block: .45rem .8rem; color: var(--muted); }
+  .demo-actions { display: flex; flex-wrap: wrap; gap: .45rem; }
+  button { min-height: 2.75rem; border: 1px solid var(--control-border); border-radius: var(--radius-pill); padding-inline: .85rem; color: var(--heading); cursor: pointer; font-size: .85rem; }
+  button:hover { background: var(--elevated); }
+  [role="status"] { margin-top: .55rem; color: var(--copy); font-size: .8rem; }
+</style>
+<script>
+  import { mountKennyRoutes } from "../scripts/kenny-showcase";
+  const cleanup = mountKennyRoutes();
+  window.addEventListener("pagehide", (event) => { if (!event.persisted) cleanup(); });
+</script>

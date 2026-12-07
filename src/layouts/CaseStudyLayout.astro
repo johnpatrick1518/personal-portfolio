@@ -2,45 +2,43 @@
 import { profile } from "../data/profile";
 import ReadingTools from "../components/ReadingTools.astro";
 import BaseLayout from "./BaseLayout.astro";
+import RollButton from "../components/RollButton.astro";
+import ProjectVisual from "../components/ProjectVisual.astro";
+import { projectCategories, type ProjectSummary } from "../data/projects";
 
 interface Props {
-  title: string;
-  category: string;
-  status: string;
-  summary: string;
-  repoUrl?: string;
-  back?: { label: string; href: string };
+  project: ProjectSummary;
   readingTools?: boolean;
 }
 
-const {
-  title, category, status, summary, repoUrl, readingTools = false,
-  back = { label: "All projects", href: "/projects" },
-} = Astro.props;
+const { project, readingTools = false } = Astro.props;
 ---
 
-<BaseLayout title={`${title} | ${profile.name}`} description={summary}>
-  <article class="mx-auto max-w-frame px-4 py-12 sm:px-6 md:py-16">
-    <div class="max-w-reading">
-      <a href={back.href} class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-heading underline">
-        <span aria-hidden="true">←</span> {back.label}
-      </a>
-      <header class="mt-5 border-b border-divider pb-7">
-        <p class="font-mono text-xs tracking-wider text-muted uppercase">{category} · {status}</p>
-        <h1 id="case-title" tabindex="-1" class="mt-3 scroll-mt-4 text-3xl font-semibold tracking-tight sm:text-5xl">{title}</h1>
-        <p class="mt-4 text-lg">{summary}</p>
-        {
-          repoUrl && (
-            <a href={repoUrl} class="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-heading underline">
-              View repository on GitHub <span aria-hidden="true">↗</span>
-            </a>
-          )
-        }
-      </header>
-      <div class="mt-7">
-        <slot />
+<BaseLayout title={`${project.title} | ${profile.name}`} description={project.summary}>
+  <article>
+    <header class="editorial-hero">
+      <div class="lab-frame editorial-split">
+        <div class="editorial-copy">
+          <p class="lab-eyebrow">{projectCategories[project.category]} / {project.status}</p>
+          <h1 id="case-title" tabindex="-1" class="editorial-title">{project.title}</h1>
+          <p class="editorial-lead">{project.summary}</p>
+          {project.tags.length > 0 && <ul id="stack-title" aria-label="Technologies" class="lab-tags mt-4">
+            {project.tags.map((tag) => <li>{tag}</li>)}
+          </ul>}
+          <div class="editorial-actions">
+            {project.repoUrl && <RollButton label="View repository on GitHub" href={project.repoUrl} icon="up-right" />}
+            <RollButton label="Back to Work" href="/projects" variant="secondary" />
+          </div>
+        </div>
+        <ProjectVisual project={project} eager />
       </div>
+    </header>
+    <div class="lab-frame py-10 md:py-16">
+      <slot />
       {readingTools && <ReadingTools />}
     </div>
   </article>
 </BaseLayout>
+<style>
+  .editorial-title { font-size: clamp(2.65rem, 6vw, 5.8rem); }
+</style>
