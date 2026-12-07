@@ -1,0 +1,33 @@
+---
+import type { specializations } from "../data/lab";
+import RollButton from "./RollButton.astro";
+import TechnicalArt from "./TechnicalArt.astro";
+
+interface Props { area: (typeof specializations)[number]; index: number }
+const { area, index } = Astro.props;
+---
+<article class="specialty lab-card">
+  <div class="art"><TechnicalArt motif={area.motif} /></div>
+  <div class="content">
+    <p class="lab-eyebrow">0{index + 1} / Area of study</p>
+    <h3>{area.title}</h3>
+    <p>{area.description}</p>
+    <ul class="competencies" aria-label="Competencies">{area.skills.map((skill) => <li>{skill}</li>)}</ul>
+    <ul class="lab-tags" aria-label="Technologies">{area.tags.map((tag) => <li>{tag}</li>)}</ul>
+    <RollButton href={area.href} label="View related work" ariaLabel={`View related work: ${area.title}`} variant="text" icon="up-right" />
+  </div>
+</article>
+<style>
+  .specialty { height: 100%; overflow: clip; background: var(--surface); transition: border-color var(--motion-normal), transform var(--motion-normal) var(--ease-out); }
+  .specialty:is(:hover, :focus-within) { border-color: var(--control-border); }
+  .art { display: grid; place-items: center; overflow: clip; block-size: clamp(7rem, 16vw, 11rem); border-block-end: 1px solid var(--divider); background: var(--elevated); }
+  .art :global(svg) { width: min(100%, 28rem); transition: transform var(--motion-normal) var(--ease-out); }
+  .content { padding: clamp(1.2rem, 3vw, 2rem); }
+  h3 { margin-block: .55rem .7rem; font: 600 clamp(1.55rem, 3vw, 2.65rem)/1.05 var(--font-display); letter-spacing: -0.04em; }
+  .competencies { display: grid; gap: .15rem; margin-block: .75rem 1rem; padding-inline-start: 1.15em; list-style: square; font-size: .875rem; }
+  .content > :global(.roll) { margin-block-start: .65rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .specialty:hover { transform: translateY(-3px); }
+    .specialty:hover .art :global(svg) { transform: scale(1.055); }
+  }
+</style>

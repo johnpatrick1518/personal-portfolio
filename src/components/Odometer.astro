@@ -1,0 +1,25 @@
+---
+interface Props { value: string }
+const { value } = Astro.props;
+const digits = [...value];
+---
+<span class="odometer" data-odometer>
+  <span class="sr-only">{value}</span>
+  <span class="digits" aria-hidden="true">
+    {digits.map((digit, index) => (
+      <span class="digit" style={`--digit:${digit};--digit-index:${index}`}>
+        <span class="strip">{Array.from({ length: 10 }, (_, n) => <span>{n}</span>)}</span>
+      </span>
+    ))}
+  </span>
+</span>
+<style>
+  .odometer, .digits { display: inline-flex; font-variant-numeric: tabular-nums; }
+  .digit { display: block; overflow: hidden; block-size: 1em; line-height: 1; }
+  .strip, .strip > span { display: block; }
+  .strip { transform: translateY(calc(var(--digit) * -10%)); }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-entered] .strip { animation: digit-roll 1400ms var(--ease-out) calc(var(--digit-index) * 80ms) both; }
+    @keyframes digit-roll { from { transform: translateY(0); } }
+  }
+</style>

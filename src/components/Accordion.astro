@@ -1,0 +1,46 @@
+---
+interface Props {
+  items: readonly { question: string; answer: string; link?: { href: string; label: string } }[];
+}
+const { items } = Astro.props;
+---
+<div class="accordion">
+  {items.map(({ question, answer, link }, i) => (
+    <details name="lab-faq" open={i === 0}>
+      <summary>
+        <span class="lab-eyebrow counter" aria-hidden="true">0{i + 1}</span>
+        <span>{question}</span>
+        <span class="indicator" aria-hidden="true">+</span>
+      </summary>
+      <div class="answer"><p>{answer} {link && <a href={link.href}>{link.label}</a>}</p></div>
+    </details>
+  ))}
+</div>
+<style>
+  .accordion { border-block-start: 1px solid var(--divider); }
+  details { border-block-end: 1px solid var(--divider); }
+  summary {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: clamp(.55rem, 2vw, 1.5rem);
+    padding: 1rem .3rem;
+    list-style: none;
+    cursor: pointer;
+    color: var(--heading);
+    font: 550 clamp(1.05rem, 2.2vw, 1.55rem)/1.25 var(--font-display);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover .indicator { background: var(--elevated); }
+  .indicator { display: grid; place-items: center; width: 2rem; aspect-ratio: 1; border: 1px solid var(--control-border); border-radius: 50%; transition: transform var(--motion-normal) var(--ease-out); }
+  details[open] .indicator { transform: rotate(45deg); }
+  .answer { padding: 0 2.6rem 1.25rem clamp(1.75rem, 4vw, 3.25rem); max-inline-size: 67ch; }
+  .answer a { color: var(--heading); text-decoration: underline; }
+  @supports (interpolate-size: allow-keywords) {
+    @media (prefers-reduced-motion: no-preference) {
+      details { interpolate-size: allow-keywords; }
+      details::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size 340ms var(--ease-out), opacity 300ms var(--ease-out), content-visibility 340ms allow-discrete; }
+      details[open]::details-content { block-size: auto; opacity: 1; }
+    }
+  }
+</style>

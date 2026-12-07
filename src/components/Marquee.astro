@@ -1,0 +1,139 @@
+---
+interface Props {
+  label: string;
+  duration?: number;
+  variant?: "labels" | "cards" | "headline";
+}
+const { label, duration = 36, variant = "labels" } = Astro.props;
+---
+<div class:list={["marquee", `marquee--${variant}`]} data-marquee data-duration={duration}>
+  <div class="marquee-toolbar">
+    <button type="button" hidden data-marquee-toggle aria-label={`Pause ${label}`}>
+      <span aria-hidden="true" data-marquee-label>Pause</span>
+    </button>
+  </div>
+  <div class="marquee-viewport" data-marquee-viewport>
+    <div class="marquee-track">
+      <div class="marquee-group" data-marquee-primary><slot /></div>
+    </div>
+  </div>
+</div>
+<style>
+  .marquee { --marquee-gap: 1rem; --marquee-duration: 36s; min-inline-size: 0; }
+  .marquee-toolbar { display: flex; justify-content: flex-end; }
+  button {
+    margin-block: 0 0.65rem;
+    min-block-size: 2.75rem;
+    padding-inline: 0.9rem;
+    border: 1px solid var(--control-border);
+    border-radius: var(--radius-pill);
+    color: var(--heading);
+    cursor: pointer;
+    font: 500 0.7rem/1 var(--font-mono);
+    text-transform: uppercase;
+  }
+  button:hover { background: var(--elevated); }
+  .marquee-viewport { container-type: inline-size; }
+  .marquee-track, .marquee-group { display: flex; }
+  .marquee-group { flex: 1 1 100%; min-inline-size: 0; flex-wrap: wrap; gap: var(--marquee-gap); }
+  .marquee--cards .marquee-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); flex-basis: 100%; }
+  .marquee--headline .marquee-group { flex-basis: 100%; }
+  .marquee-group[data-marquee-clone] { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-running] .marquee-viewport { overflow: clip; }
+    [data-running] .marquee-track { inline-size: max-content; animation: marquee-loop var(--marquee-duration) linear infinite; animation-play-state: paused; }
+    [data-running] .marquee-group {
+      display: flex;
+      flex: none;
+      flex-wrap: nowrap;
+      min-inline-size: 100cqw;
+      padding-inline-end: var(--marquee-gap);
+      justify-content: space-around;
+    }
+    [data-running].marquee--cards .marquee-group { justify-content: space-between; }
+    [data-running][data-in-view] .marquee-track { animation-play-state: running; }
+    [data-running] .marquee-viewport:is(:hover, :focus-within) .marquee-track { animation-play-state: paused; }
+    [data-running]:has([data-marquee-primary] :focus-visible) .marquee-track {
+      inline-size: auto;
+      animation: none;
+    }
+    [data-running]:has([data-marquee-primary] :focus-visible) .marquee-group[data-marquee-primary] {
+      display: grid;
+      flex-basis: 100%;
+      padding: 0.25rem;
+    }
+    [data-running]:has([data-marquee-primary] :focus-visible) .marquee-group[data-marquee-clone] { display: none; }
+    @keyframes marquee-loop { to { transform: translateX(-50%); } }
+  }
+</style>
+<script>
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const roots = document.querySelectorAll<HTMLElement>("[data-marquee]");
+  if (roots.length && "IntersectionObserver" in window && "ResizeObserver" in window) {
+    const listeners = new AbortController();
+    const { signal } = listeners;
+    const sizes = new Map<Element, (width: number) => void>();
+    const resize = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        sizes.get(entry.target)?.(entry.borderBoxSize?.[0]?.inlineSize ?? entry.contentRect.width);
+      }
+    });
+    const prepare = new IntersectionObserver((entries, observer) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting || !(entry.target instanceof HTMLElement)) continue;
+        observer.unobserve(entry.target);
+        init(entry.target);
+      }
+    }, { rootMargin: "120px 0px" });
+
+    function init(root: HTMLElement) {
+    const primary = root.querySelector<HTMLElement>("[data-marquee-primary]");
+    const button = root.querySelector<HTMLButtonElement>("[data-marquee-toggle]");
+    if (!primary || !button) return;
+    const label = button.querySelector("[data-marquee-label]");
+    const name = button.getAttribute("aria-label")?.replace(/^Pause /, "") ?? "ticker";
+    const seconds = Number(root.dataset.duration) || 36;
+    let duration = `${seconds}s`;
+    root.style.setProperty("--marquee-duration", duration);
+    let clone: HTMLElement | undefined;
+    let paused = false;
+    sizes.set(primary, (width) => {
+      if (!width || !root.hasAttribute("data-running")) return;
+      const next = `${Math.max(seconds * 0.75, width / Math.max(25, 1280 / seconds)).toFixed(2)}s`;
+      if (duration === next) return;
+      duration = next;
+      root.style.setProperty("--marquee-duration", duration);
+    });
+    const sync = () => {
+      const running = !reduced.matches && !paused;
+      button.hidden = reduced.matches;
+      root.toggleAttribute("data-running", running);
+      if (running && !clone) {
+        clone = primary.cloneNode(true) as HTMLElement;
+        clone.removeAttribute("data-marquee-primary");
+        clone.setAttribute("data-marquee-clone", "");
+        clone.setAttribute("aria-hidden", "true");
+        clone.inert = true;
+        for (const node of clone.querySelectorAll("[id]")) node.removeAttribute("id");
+        primary.after(clone);
+      }
+      if (label) label.textContent = paused ? "Resume" : "Pause";
+      button.setAttribute("aria-label", `${paused ? "Resume" : "Pause"} ${name}`);
+    };
+    button.addEventListener("click", () => { paused = !paused; sync(); }, { signal });
+    reduced.addEventListener("change", sync, { signal });
+    resize.observe(primary);
+    sync();
+    }
+
+    for (const root of roots) prepare.observe(root);
+    window.addEventListener("pagehide", ({ persisted }) => {
+      if (!persisted) {
+        prepare.disconnect();
+        resize.disconnect();
+        sizes.clear();
+        listeners.abort();
+      }
+    }, { signal });
+  }
+</script>

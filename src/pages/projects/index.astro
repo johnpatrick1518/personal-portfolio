@@ -1,25 +1,32 @@
 ---
 import ProjectFilter from "../../components/ProjectFilter.astro";
+import RollButton from "../../components/RollButton.astro";
 import { profile } from "../../data/profile";
 import { projects } from "../../data/projects";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout title={`Projects | ${profile.name}`} description="Software demos, embedded systems experiments, and planned data analysis projects.">
-  <div class="mx-auto max-w-frame px-4 py-12 sm:px-6 md:py-16">
-    <header class="max-w-reading">
-      <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">Projects</h1>
-      <p class="mt-4 text-lg">Software demos, embedded systems experiments, and planned data analysis.</p>
-    </header>
-    <div class="mt-8">
-      <ProjectFilter projects={projects} />
+  <header class="editorial-hero">
+    <div class="lab-frame">
+      <div class="editorial-copy archive-intro">
+        <p class="lab-eyebrow">Work / Technical archive</p>
+        <h1 class="editorial-title">Built through experimentation.</h1>
+        <p class="editorial-lead">Software demos, embedded systems experiments, and planned data analysis. Each case study separates what was built from what was verified.</p>
+      </div>
     </div>
-    <aside aria-labelledby="research-link-title" class="mt-10 rounded-xl border border-divider bg-surface p-5 sm:p-6">
-      <h2 id="research-link-title" class="text-xl font-semibold">Looking for Kenny?</h2>
-      <p class="mt-2">Kenny is a team research project, separate from the Gesture Lab software demo.</p>
-      <a href="/research/kenny" class="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-heading underline">
-        Research overview <span aria-hidden="true">→</span>
-      </a>
+  </header>
+  <div class="lab-frame py-8 md:py-14">
+    <ProjectFilter projects={projects} />
+    <aside aria-labelledby="research-link-title" class="lab-card mt-10 bg-surface p-5 sm:p-7">
+      <p class="lab-eyebrow">Separate research exhibit</p>
+      <h2 id="research-link-title" class="my-2 text-2xl font-semibold">Looking for KENNY?</h2>
+      <p>KENNY is a team research project, separate from the Gesture Lab software demo.</p>
+      <RollButton label="Explore KENNY" href="/research/kenny" icon="up-right" variant="text" />
     </aside>
   </div>
 </BaseLayout>
+<style>
+  .archive-intro { max-inline-size: min(100%, 61rem); }
+  .archive-intro .editorial-title { font-size: clamp(2.2rem, 7vw, 6.5rem); }
+</style>

@@ -1,0 +1,31 @@
+---
+interface Props {
+  title: string;
+  id?: string;
+  number?: string;
+  eyebrow?: string;
+  description?: string;
+  level?: 1 | 2 | 3 | 4 | 5 | 6;
+  align?: "left" | "center";
+}
+const { title, id, number, eyebrow, description, level = 2, align = "left" } = Astro.props;
+const Heading = `h${level}` as const;
+---
+
+<div class:list={["section-heading", { centered: align === "center" }]}>
+  {(number || eyebrow) && <p class="lab-eyebrow">{number}{number && eyebrow && <span aria-hidden="true"> / </span>}{eyebrow}</p>}
+  <Heading id={id}>{title}</Heading>
+  {description && <p class="description">{description}</p>}
+</div>
+
+<style>
+  .section-heading { display: grid; align-content: start; gap: 0.75rem; }
+  .section-heading > :is(h1, h2, h3, h4, h5, h6) {
+    color: var(--heading);
+    font: 600 var(--section-heading)/1.03 var(--font-display);
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+  .description { max-inline-size: 58ch; }
+  .centered { text-align: center; justify-items: center; }
+</style>

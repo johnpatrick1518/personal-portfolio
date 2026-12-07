@@ -1,5 +1,7 @@
 ---
 import { projectCategories, projectPath, type ProjectSummary } from "../data/projects";
+import ProjectVisual from "./ProjectVisual.astro";
+import RollButton from "./RollButton.astro";
 
 interface Props {
   project: ProjectSummary;
@@ -8,27 +10,28 @@ interface Props {
 const { project } = Astro.props;
 ---
 
-<article class="flex h-full min-w-0 flex-col rounded-xl border border-divider bg-canvas p-5 focus-within:border-heading sm:p-6 motion-safe:transition-[border-color] motion-safe:duration-200">
-  <div class="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs tracking-wide text-muted">
-    <span>{projectCategories[project.category]}</span>
-    {project.status === "Planned" && <span class="rounded-md bg-surface px-2 py-1">Planned</span>}
-  </div>
-  <h3 class="text-xl font-semibold">{project.title}</h3>
-  <p class="mt-3">{project.summary}</p>
-  {
-    project.tags.length > 0 && (
-      <ul aria-label="Technologies" class="mt-4 flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-muted">
-        {project.tags.map((tag) => <li>{tag}</li>)}
-      </ul>
-    )
-  }
-  <div class="mt-auto pt-3">
-    <a
-      href={projectPath(project.slug)}
-      aria-label={`View project: ${project.title}`}
-      class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-heading underline"
-    >
-      View project <span aria-hidden="true">→</span>
-    </a>
+<article class:list={["catalog-card lab-card", { planned: project.status === "Planned" }]}>
+  <ProjectVisual project={project} />
+  <div class="catalog-copy">
+    <p class="lab-eyebrow">{projectCategories[project.category]} / {project.status}</p>
+    <h3>{project.title}</h3>
+    <p>{project.summary}</p>
+    {project.tags.length > 0 && <ul aria-label="Technologies" class="lab-tags">
+      {project.tags.map((tag) => <li>{tag}</li>)}
+    </ul>}
+    <div class="catalog-action">
+      <RollButton label="View project" href={projectPath(project.slug)} ariaLabel={`View project: ${project.title}`} icon="up-right" variant="text" />
+    </div>
   </div>
 </article>
+<style>
+  .catalog-card { height: 100%; display: grid; grid-template-rows: auto 1fr; gap: .8rem; padding: .75rem; background: var(--surface); transition: border-color var(--motion-normal); }
+  .catalog-card:is(:hover,:focus-within) { border-color: var(--control-border); }
+  .planned { background: var(--canvas); border-style: dashed; }
+  .catalog-copy { display: flex; flex-direction: column; align-items: start; gap: .6rem; padding: .45rem clamp(.35rem,2vw,1.1rem); }
+  h3 { font: 600 clamp(1.4rem,3vw,2.6rem)/1.05 var(--font-display); letter-spacing: -.035em; }
+  .catalog-action { margin-block-start: auto; }
+  @media (min-width: 40rem) {
+    .planned { grid-template: auto / minmax(0,.85fr) minmax(0,1.15fr); align-items: center; }
+  }
+</style>

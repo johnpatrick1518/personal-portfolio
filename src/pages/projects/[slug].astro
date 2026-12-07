@@ -1,7 +1,9 @@
 ---
 import type { GetStaticPaths } from "astro";
 import Gallery from "../../components/Gallery.astro";
-import { projectCategories, projects } from "../../data/projects";
+import RollButton from "../../components/RollButton.astro";
+import SectionHeading from "../../components/SectionHeading.astro";
+import { projectPath, projects } from "../../data/projects";
 import { signalGallery } from "../../data/visual-evidence";
 import CaseStudyLayout from "../../layouts/CaseStudyLayout.astro";
 
@@ -10,40 +12,27 @@ export const getStaticPaths = (() =>
 
 const { project } = Astro.props;
 const sections = project.details && [
-  { heading: "Problem", text: project.details.problem },
-  { heading: "Approach", text: project.details.approach },
-  { heading: "Role", text: "Specific individual responsibilities are pending owner confirmation." },
-  { heading: "Evidence", text: project.details.evidence },
-  { heading: "Limitations", text: project.details.limitation },
-  { heading: "Takeaway", text: project.details.takeaway },
+  { id: "problem", heading: "Overview", text: project.details.problem },
+  { id: "approach", heading: "Technical implementation", text: project.details.approach },
+  { id: "role", heading: "Role", text: "Specific individual responsibilities are pending owner confirmation." },
+  { id: "evidence", heading: "Evidence", text: project.details.evidence },
+  { id: "limitations", heading: "Limitations", text: project.details.limitation },
+  { id: "takeaway", heading: "Takeaway", text: project.details.takeaway },
 ];
+const related = projects.filter((item) => item.slug !== project.slug && item.status === "Existing project");
+const recommendations = [...related.filter((item) => item.category === project.category),
+  ...related.filter((item) => item.category !== project.category)].slice(0, 2);
 ---
 
-<CaseStudyLayout
-  title={project.title}
-  category={projectCategories[project.category]}
-  status={project.status}
-  summary={project.summary}
-  repoUrl={project.repoUrl}
-  readingTools={Boolean(sections)}
->
-  {
-    project.tags.length > 0 && (
-      <section aria-labelledby="stack-title">
-        <h2 id="stack-title" class="text-xl font-semibold">Technologies</h2>
-        <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-2 font-mono text-sm text-muted">
-          {project.tags.map((tag) => <li>{tag}</li>)}
-        </ul>
-      </section>
-    )
-  }
+<CaseStudyLayout project={project} readingTools={Boolean(sections)}>
   {
     sections ? (
-      <div class="mt-7 grid gap-6 border-t border-divider pt-6">
-        {sections.map(({ heading, text }) => (
-          <section aria-labelledby={`detail-${heading.toLowerCase()}`}>
-            <h2 id={`detail-${heading.toLowerCase()}`} class="text-xl font-semibold">{heading}</h2>
-            <p class="mt-2">{text}</p>
+      <div class="study-grid">
+        {sections.map(({ id, heading, text }, i) => (
+          <section class="lab-card study-note" aria-labelledby={`detail-${id}`}>
+            <p class="lab-eyebrow" aria-hidden="true">0{i + 1} / Project notes</p>
+            <h2 id={`detail-${id}`}>{heading}</h2>
+            <p>{text}</p>
           </section>
         ))}
       </div>
@@ -55,4 +44,21 @@ const sections = project.details && [
     )
   }
   {project.slug === "signal" && <Gallery {...signalGallery} />}
+  <section aria-labelledby="related-title" class="related">
+    <SectionHeading id="related-title" title="Related work." eyebrow="Technical archive" />
+    <ul class="study-grid mt-5">
+      {recommendations.map((item) => <li class="lab-card study-note">
+        <h3>{item.title}</h3>
+        <p>{item.summary}</p>
+        <RollButton label="View related project" href={projectPath(item.slug)} ariaLabel={`View related project: ${item.title}`} icon="up-right" variant="text" />
+      </li>)}
+    </ul>
+  </section>
 </CaseStudyLayout>
+<style>
+  .study-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,23rem),1fr)); gap: 1rem; }
+  .study-note { padding: clamp(1rem,3vw,1.8rem); background: var(--surface); }
+  .study-note h2, .study-note h3 { margin-block: .35rem .6rem; font: 600 clamp(1.3rem,2.5vw,1.95rem)/1.15 var(--font-display); }
+  .study-note p { max-width: 62ch; }
+  .related { margin-block-start: clamp(2.5rem,5vw,4rem); border-top: 1px solid var(--divider); padding-top: clamp(1.5rem,4vw,3rem); }
+</style>

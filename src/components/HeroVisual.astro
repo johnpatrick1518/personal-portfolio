@@ -1,0 +1,49 @@
+---
+const dots = [[260, 64], [260, 416], [84, 240], [436, 240], [136, 116], [384, 364], [384, 116], [136, 364]];
+---
+<div class="hero-visual" data-ambient aria-hidden="true">
+  <span class="lab-eyebrow label">FIG. 00 / ORBITAL STUDY</span>
+  <span class="lab-eyebrow reference">ABSTRACT GEOMETRY</span>
+  <svg viewBox="0 0 520 480" fill="none">
+    <g stroke="currentColor" stroke-opacity=".22">
+      <path d="M260 22v436M42 240h436M106 86l308 308m0-308L106 394" stroke-dasharray="3 7" />
+      <circle cx="260" cy="240" r="176" /><circle cx="260" cy="240" r="205" stroke-dasharray="1 7" />
+      <circle cx="260" cy="240" r="145" /><circle cx="260" cy="240" r="108" />
+    </g>
+    <g class="orbit" stroke="currentColor">
+      <ellipse cx="260" cy="240" rx="187" ry="69" transform="rotate(-34 260 240)" stroke-opacity=".8" />
+      <ellipse cx="260" cy="240" rx="187" ry="69" transform="rotate(32 260 240)" stroke-opacity=".45" />
+      <ellipse cx="260" cy="240" rx="187" ry="69" transform="rotate(90 260 240)" stroke-opacity=".58" />
+      <circle cx="415" cy="137" r="5" fill="currentColor" /><circle cx="260" cy="427" r="3" fill="currentColor" />
+    </g>
+    <g stroke="currentColor" stroke-opacity=".7">
+      <path d="m260 158 72 42v81l-72 42-72-42v-81zM188 200l72 40 72-40m-72 40v83m0-165v82m-72 41 144-81m-144 0 144 81" />
+      <path d="M245 240h30m-15-15v30" />
+    </g>
+    {dots.map(([cx, cy]) => <circle cx={cx} cy={cy} r="2" fill="currentColor" fill-opacity=".72" />)}
+  </svg>
+  <span class="lab-eyebrow coordinates">JP. / STUDY 01</span>
+</div>
+<style>
+  .hero-visual {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    aspect-ratio: 1.13;
+    border: 1px solid var(--divider);
+    border-radius: var(--radius-card);
+    color: var(--heading);
+    background: radial-gradient(ellipse at center, var(--elevated), transparent 68%), var(--surface);
+  }
+  svg { inline-size: 96%; max-block-size: 100%; }
+  .label, .reference, .coordinates { position: absolute; font-size: clamp(0.57rem, 1vw, .71rem); }
+  .label { inset: 1rem auto auto 1rem; }
+  .reference { inset: auto auto 1rem 1rem; }
+  .coordinates { inset: auto 1rem 1rem auto; }
+  .orbit { transform-origin: 260px 240px; }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-in-view] .orbit { animation: orbit 38s linear infinite; }
+    @keyframes orbit { to { transform: rotate(360deg); } }
+  }
+</style>

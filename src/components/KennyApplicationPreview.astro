@@ -1,0 +1,29 @@
+---
+import KennyMedia from "./KennyMedia.astro";
+---
+<KennyMedia placement="application">
+  <figure class="app-plate">
+    <div class="phone" aria-hidden="true">
+      <span class="phone-top"></span>
+      <div class="screen">
+        <div class="screen-title"><i></i><i></i></div>
+        <div class="screen-art"><span></span></div>
+        <div class="screen-rows"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <figcaption><strong>Conceptual interface study</strong><br />Not an application screenshot. The layout illustrates how a mobile view can group information, not which features were implemented.</figcaption>
+  </figure>
+</KennyMedia>
+<style>
+  .app-plate { display: grid; grid-template-columns: minmax(5.8rem,.7fr) minmax(0,1fr); align-items: center; gap: clamp(.65rem,3vw,2rem); padding: clamp(.55rem,3vw,1.7rem); border: 1px solid var(--divider); border-radius: .75rem; background: var(--canvas); }
+  .phone { width: min(100%,11.5rem); aspect-ratio: 5 / 9; padding: .5rem; margin-inline: auto; border: 1px solid var(--control-border); border-radius: 1.5rem; background: var(--surface); }
+  .phone-top { display: block; width: 28%; height: .3rem; margin: .1rem auto .55rem; border-radius: .25rem; background: var(--control-border); }
+  .screen { display: grid; grid-template-rows: auto 1fr auto; gap: .45rem; height: 89%; padding: .45rem; border: 1px solid var(--divider); border-radius: .9rem; background: var(--canvas); }
+  .screen-title, .screen-rows { display: grid; gap: .32rem; }
+  i { display: block; height: .24rem; background: var(--control-border); border-radius: .2rem; }
+  i:nth-child(2) { width: 62%; }
+  .screen-art { display: grid; place-items: center; min-height: 0; border: 1px solid var(--divider); border-radius: .35rem; background: var(--elevated); }
+  .screen-art span { width: 48%; aspect-ratio: 1; border: 1px solid var(--control-border); border-radius: 50%; box-shadow: inset 0 0 0 .35rem var(--surface); }
+  figcaption { font-size: .85rem; }
+  strong { color: var(--heading); }
+</style>

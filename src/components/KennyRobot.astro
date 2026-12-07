@@ -1,0 +1,37 @@
+---
+interface Props { variant?: "hero" | "preview" }
+const { variant = "hero" } = Astro.props;
+---
+<figure class:list={["robot-stage", variant]}>
+  <div class="plate-meta" aria-hidden="true"><span>KENNY / EXHIBIT 01</span><span>FORM STUDY</span></div>
+  <svg viewBox="0 0 640 360" fill="none" aria-hidden="true">
+    <g stroke="currentColor" opacity=".25">
+      <path d="M32 78h24m-24 0v24m552-24h24m0 0v24M32 260v24m0 0h24m528 0h24m0 0v-24M320 38v278M66 232h508" stroke-dasharray="3 6" />
+      <ellipse cx="320" cy="246" rx="233" ry="65" /><ellipse cx="320" cy="246" rx="199" ry="50" stroke-dasharray="2 5" />
+      <ellipse cx="320" cy="246" rx="153" ry="35" />
+    </g>
+    <g stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+      <path d="m160 209 32-77 161-54 122 67-12 93-122 51-166-39z" fill="var(--surface)" />
+      <path d="m160 209 181 35 134-99-122-67-161 54z" fill="var(--elevated)" />
+      <path d="m192 132 159 49 124-36-122-67z" fill="var(--canvas)" />
+      <path d="m160 209 181 35v45l-166-39z" fill="var(--elevated)" />
+      <path d="m341 244 134-99-12 93-122 51z" fill="var(--surface)" />
+      <path d="m230 130 119-38 95 51-94 26zM188 225l128 25m-123-16 86 17m88-13 77-56m-77 72 48-34" opacity=".65" />
+      <path d="m379 228 59-43 3 12-58 42z" fill="currentColor" opacity=".78" />
+      <path d="M197 113h-68l-32 25m369 75h46l29-20" stroke-dasharray="2 5" opacity=".55" />
+      <circle cx="97" cy="138" r="3" /><circle cx="541" cy="193" r="3" />
+    </g>
+  </svg>
+  <figcaption>Conceptual illustration <span aria-hidden="true">/</span> Not the physical prototype</figcaption>
+</figure>
+<style>
+  .robot-stage { position: relative; display: grid; align-content: center; gap: .6rem; min-inline-size: 0; min-block-size: 17rem; overflow: clip; padding: clamp(.85rem, 3vw, 2rem); color: var(--heading); background: radial-gradient(ellipse at 50% 60%,var(--elevated),transparent 74%),repeating-linear-gradient(90deg, transparent 0 39px, var(--divider) 39px 40px),var(--surface); }
+  svg { width: 100%; display: block; }
+  .plate-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .35rem; }
+  .plate-meta, figcaption { color: var(--copy); font: 500 clamp(.6rem,1.1vw,.75rem)/1.45 var(--font-mono); letter-spacing: .055em; }
+  figcaption span { padding-inline: .25rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    svg { transition: transform var(--motion-slow) var(--ease-out); }
+    .robot-stage:hover svg { transform: scale(1.025); }
+  }
+</style>
