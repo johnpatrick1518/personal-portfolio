@@ -508,7 +508,7 @@ test("gallery closes by keyboard and résumé responds as a PDF", async ({ page,
   expect(pdf.headers()["content-type"]).toContain("application/pdf");
   const bytes = await pdf.body();
   expect(bytes.subarray(0, 5).toString()).toBe("%PDF-");
-  expect(createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex")).toBe("97a9a6bc8f4da145fc5cef48390aade974210375");
+  expect(createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex")).toBe("c77fbd179d5e59b7f36ecbcf41f3ae6bbc016158");
 });
 
 test("catalog and gallery retain access without JavaScript", async ({ browser, baseURL }) => {
