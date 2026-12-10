@@ -1,22 +1,60 @@
-# John Patrick D. Panoy — personal portfolio
+# John Patrick D. Panoy — Professional Portfolio V2.1
 
-An Astro, TypeScript, and Tailwind CSS portfolio covering software projects, undergraduate team research, and planned Bicol socioeconomic analytics.
+[Live website](https://johnpatrick1518-chi.vercel.app) · [GitHub](https://github.com/johnpatrick1518) · [LinkedIn](https://www.linkedin.com/in/johnpatrick-panoy/)
 
-## Live Website
+## Overview
 
-[Visit my professional portfolio](https://johnpatrick1518-chi.vercel.app)
+A responsive Astro, TypeScript and Tailwind CSS portfolio showcasing AI, applied computing research, robotics and data analytics. V2.1 introduces a futuristic monochromatic design, custom technical illustrations, full-color portrait, approved KENNY artwork and actual static mobile application screenshots. The repository remains private; the website is public on Vercel.
 
-Deployed on Vercel. The current release showcases my software projects, professional background, technical skills, and undergraduate research overview.
+## Featured projects
 
-## Run locally
+| Project | Focus |
+|---|---|
+| KENNY | Undergraduate team thesis; conceptual artwork and actual static mobile screens |
+| Bicol Data Observatory | Released v1.0.0; synthetic socioeconomic analytics |
+| Kenny Gesture Lab | Three-class hand gesture classification |
+| Hand Gesture Recognition | ThumbScan vision experiments |
+| Signal | Local network monitoring and synthetic demo |
+| ESP32 Joystick | Embedded motor control |
 
-Use Node.js 26.x and npm. In Windows PowerShell:
+[BSDA live application](https://bicol-data-observatory.streamlit.app) · [Source](https://github.com/johnpatrick1518/Bicol-Data-Observatory) · [Release](https://github.com/johnpatrick1518/Bicol-Data-Observatory/releases/tag/v1.0.0)
 
-```powershell
-npm.cmd ci
-npm.cmd run dev
+## Design and architecture
+
+Responsive homepage, About, project catalog, showcases and privacy-safe public résumé. Five custom SVG thumbnails, dark/light themes, reduced motion, sitemap, robots.txt and custom 404. No contact route.
+
+```mermaid
+flowchart LR
+ A[Reviewed content and assets] --> B[Astro pages]
+ C[TypeScript and Tailwind] --> B
+ B --> D[Static build]
+ D --> E[Vercel production]
+ F[Playwright and accessibility checks] --> D
 ```
 
-For a production-build preview, run `npm.cmd run check`, `npm.cmd run build`, then `npm.cmd run preview` and open the loopback URL Astro prints. See [TESTING.md](TESTING.md) for the browser suite and [DEPLOYMENT.md](DEPLOYMENT.md) for release settings.
+Package manifest: Node.js 26.x, Astro 7.4.14, TypeScript 6.0.3, Tailwind CSS 4.3.5. Local Inter, JetBrains Mono and Space Grotesk fonts. Package version 0.1.0 is distinct from website release v2.1.0.
 
-The release build includes the sanitized public résumé and the reviewed portfolio images. Signal screenshots show simulated data. Kenny’s detailed case study and prototype photo are not part of this release. Bicol analytics is marked **Planned**.
+## Local development and testing
+
+For authorized contributors:
+
+```bash
+npm ci
+npm run dev
+npm run check
+npm run build
+npm run preview
+npm run test:e2e
+```
+
+Windows users may use npm.cmd. See [TESTING.md](TESTING.md) and [DEPLOYMENT.md](DEPLOYMENT.md). Lighthouse script: npm run test:lighthouse.
+
+## Production release
+
+v2.1.0 · commit 2fbad37cc0e8db085591defe5d9c7bf0eedae643 · [PR #3](https://github.com/johnpatrick1518/personal-portfolio/pull/3).
+
+Reported acceptance: zero type diagnostics, successful build, 32 browser tests passed, zero failed, two intentional Firefox accessibility skips (Edge ran those checks). Ten live HTML routes matched the verified build; custom 404 and desktop/mobile checks passed. These are release-report results, not a fresh test run.
+
+## Privacy and research ethics
+
+KENNY is undergraduate team research. Conceptual artwork is labeled, actual static screenshots are not live controls, and private manuscript/research files and private résumé are excluded. Signal demo screenshots and BSDA socioeconomic observations are synthetic. Preserve these disclosures and the existing production domain. No new source or asset license is granted.
