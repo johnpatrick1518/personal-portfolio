@@ -1,29 +1,79 @@
 ---
-import KennyMedia from "./KennyMedia.astro";
+import KennyExhibitArtwork from "./KennyExhibitArtwork.astro";
+
+const screens = [
+  { id: "welcome", title: "Welcome screen", width: 324, alt: "KENNY welcome screen with a green radar graphic and a Launch Dashboard button." },
+  { id: "dashboard", title: "Dashboard", width: 323, alt: "KENNY dashboard showing a room map, robot status, and navigation controls." },
+] as const;
 ---
-<KennyMedia placement="application">
-  <figure class="app-plate">
-    <div class="phone" aria-hidden="true">
-      <span class="phone-top"></span>
-      <div class="screen">
-        <div class="screen-title"><i></i><i></i></div>
-        <div class="screen-art"><span></span></div>
-        <div class="screen-rows"><i></i><i></i><i></i></div>
-      </div>
-    </div>
-    <figcaption><strong>Conceptual interface study</strong><br />Not an application screenshot. The layout illustrates how a mobile view can group information, not which features were implemented.</figcaption>
-  </figure>
-</KennyMedia>
+<div class="app-plate" data-kenny-app-showcase>
+  <div class="robot-plate"><KennyExhibitArtwork /></div>
+  <ul class="phones" aria-label="Application screenshots">
+    {screens.map(({ id, title, width, alt }, i) => (
+      <li>
+        <figure>
+          <div class="phone">
+            <img src={`/research/kenny/kenny-app-${id}.webp`} width={width} height="723" loading="lazy" decoding="async" alt={alt} data-kenny-app-screen={id} />
+          </div>
+          <figcaption><span aria-hidden="true">0{i + 1} / </span>{title}</figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+</div>
 <style>
-  .app-plate { display: grid; grid-template-columns: minmax(5.8rem,.7fr) minmax(0,1fr); align-items: center; gap: clamp(.65rem,3vw,2rem); padding: clamp(.55rem,3vw,1.7rem); border: 1px solid var(--divider); border-radius: .75rem; background: var(--canvas); }
-  .phone { width: min(100%,11.5rem); aspect-ratio: 5 / 9; padding: .5rem; margin-inline: auto; border: 1px solid var(--control-border); border-radius: 1.5rem; background: var(--surface); }
-  .phone-top { display: block; width: 28%; height: .3rem; margin: .1rem auto .55rem; border-radius: .25rem; background: var(--control-border); }
-  .screen { display: grid; grid-template-rows: auto 1fr auto; gap: .45rem; height: 89%; padding: .45rem; border: 1px solid var(--divider); border-radius: .9rem; background: var(--canvas); }
-  .screen-title, .screen-rows { display: grid; gap: .32rem; }
-  i { display: block; height: .24rem; background: var(--control-border); border-radius: .2rem; }
-  i:nth-child(2) { width: 62%; }
-  .screen-art { display: grid; place-items: center; min-height: 0; border: 1px solid var(--divider); border-radius: .35rem; background: var(--elevated); }
-  .screen-art span { width: 48%; aspect-ratio: 1; border: 1px solid var(--control-border); border-radius: 50%; box-shadow: inset 0 0 0 .35rem var(--surface); }
-  figcaption { font-size: .85rem; }
-  strong { color: var(--heading); }
+  .app-plate {
+    display: grid;
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2.25rem);
+    padding: clamp(.75rem, 3vw, 2rem);
+    border: 1px solid var(--divider);
+    border-radius: .85rem;
+    background:
+      linear-gradient(to right, var(--divider) 1px, transparent 1px) 0 0 / 28px 28px,
+      linear-gradient(to bottom, var(--divider) 1px, transparent 1px) 0 0 / 28px 28px,
+      var(--canvas);
+  }
+  .robot-plate { min-inline-size: 0; overflow: hidden; border: 1px solid var(--divider); border-radius: .65rem; }
+  .phones { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr); padding: 0; list-style: none; }
+  .phones li { min-inline-size: 0; }
+  .phones figure { margin: 0 auto; max-inline-size: 16rem; }
+  .phone {
+    position: relative;
+    padding: .45rem;
+    background: linear-gradient(150deg, #343434, #111 40%, #252525);
+    border: 1px solid var(--control-border);
+    border-radius: 1.4rem;
+    box-shadow: inset 0 0 0 1px #ffffff24, 0 .55rem 1.2rem #0003;
+  }
+  .phone::after {
+    content: "";
+    position: absolute;
+    inset: 19% -.17rem auto auto;
+    inline-size: .16rem;
+    block-size: 11%;
+    border-radius: 0 .2rem .2rem 0;
+    background: var(--control-border);
+  }
+  .phone img { display: block; inline-size: 100%; block-size: auto; object-fit: contain; }
+  .phones figcaption {
+    margin-block-start: .55rem;
+    padding: .2rem .5rem;
+    border-radius: .3rem;
+    text-align: center;
+    color: var(--heading);
+    background: var(--canvas);
+    font: .75rem/1.45 var(--font-mono);
+  }
+  .phones figcaption span { color: var(--muted); }
+  @media (min-width: 36rem) {
+    .phones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 60rem) {
+    .app-plate { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .phone { transition: transform var(--motion-normal) var(--ease-out); }
+    .phone:hover { transform: translateY(-3px); }
+  }
 </style>

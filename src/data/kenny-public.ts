@@ -8,7 +8,7 @@ export const kenny = {
     { id: "navigation", label: "Navigation", intro: "Explore a predefined route through a fictional indoor space. It illustrates start, travel, and arrival; it does not reproduce a thesis experiment." },
     { id: "vision", label: "Computer Vision", intro: "See how an interface can distinguish an empty frame from an illustrative detection. These states are selected by you, not inferred by a model." },
     { id: "hardware", label: "Hardware", intro: "Explore the generic roles a mobile robot can combine. The markers do not identify parts or locations on the physical prototype." },
-    { id: "application", label: "Mobile Application", intro: "A conceptual study of how a mobile interface could organize information. It does not show a released application or connect to a device." },
+    { id: "application", label: "Mobile Application", intro: "Welcome and dashboard screenshots from the KENNY app. The screens are static images; they do not show live robot status or send commands." },
   ],
 } as const;
 

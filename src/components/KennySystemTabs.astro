@@ -12,7 +12,7 @@ import KennyApplicationPreview from "./KennyApplicationPreview.astro";
   {kenny.categories.map(({ id, label, intro }, i) => (
     <section data-kenny-panel id={`kenny-${id}`}>
       <div class="category-copy">
-        <p class="lab-eyebrow">0{i + 1} / Concept exhibit</p>
+        <p class="lab-eyebrow">0{i + 1} / {id === "application" ? "Application showcase" : "Concept exhibit"}</p>
         <h3>{label}</h3>
         <p>{intro}</p>
         {id === "vision" && <p><a href="/projects/kenny-gesture-lab">Kenny Gesture Lab</a> is a separate software demo, not an evaluation of the physical prototype.</p>}
@@ -44,6 +44,7 @@ import KennyApplicationPreview from "./KennyApplicationPreview.astro";
   }
   @media(min-width: 56rem) {
     [data-kenny-panel]:not([hidden]) { grid-template-columns: minmax(0,.7fr) minmax(0,1.3fr); gap: 2rem; }
+    #kenny-application:not([hidden]) { grid-template-columns: minmax(0,1fr); gap: 1.15rem; }
   }
   @media(prefers-reduced-motion: no-preference) {
     [role="tabpanel"]:not([hidden]) > * { animation: category-in var(--motion-normal) var(--ease-out) both; }

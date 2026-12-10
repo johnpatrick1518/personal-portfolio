@@ -10,7 +10,7 @@ interface Props {
 const { project } = Astro.props;
 ---
 
-<article class:list={["catalog-card lab-card", { planned: project.status === "Planned" }]}>
+<article class="catalog-card lab-card">
   <ProjectVisual project={project} />
   <div class="catalog-copy">
     <p class="lab-eyebrow">{projectCategories[project.category]} / {project.status}</p>
@@ -27,11 +27,7 @@ const { project } = Astro.props;
 <style>
   .catalog-card { height: 100%; display: grid; grid-template-rows: auto 1fr; gap: .8rem; padding: .75rem; background: var(--surface); transition: border-color var(--motion-normal); }
   .catalog-card:is(:hover,:focus-within) { border-color: var(--control-border); }
-  .planned { background: var(--canvas); border-style: dashed; }
   .catalog-copy { display: flex; flex-direction: column; align-items: start; gap: .6rem; padding: .45rem clamp(.35rem,2vw,1.1rem); }
   h3 { font: 600 clamp(1.4rem,3vw,2.6rem)/1.05 var(--font-display); letter-spacing: -.035em; }
   .catalog-action { margin-block-start: auto; }
-  @media (min-width: 40rem) {
-    .planned { grid-template: auto / minmax(0,.85fr) minmax(0,1.15fr); align-items: center; }
-  }
 </style>

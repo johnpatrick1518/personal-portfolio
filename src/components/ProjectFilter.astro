@@ -34,7 +34,7 @@ const { projects } = Astro.props;
   <p data-filter-count role="status" class="mt-4 text-sm text-muted">Showing all {projects.length} projects.</p>
   <p data-filter-empty hidden class="mt-4">No projects match the selected categories. Clear filters to see all projects.</p>
   <ul data-project-list class="mt-4 grid gap-4 sm:grid-cols-2">
-    {projects.map((project, i) => <li data-project-category={project.category} data-reveal style={`--reveal-index:${i % 2}`} class:list={["min-w-0", { "sm:col-span-2": project.status === "Planned" }]}><ProjectCard project={project} /></li>)}
+    {projects.map((project, i) => <li data-project-category={project.category} data-reveal style={`--reveal-index:${i % 2}`} class="min-w-0"><ProjectCard project={project} /></li>)}
   </ul>
 </section>
 

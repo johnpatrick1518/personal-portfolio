@@ -19,14 +19,25 @@ const sections = project.details && [
   { id: "limitations", heading: "Limitations", text: project.details.limitation },
   { id: "takeaway", heading: "Takeaway", text: project.details.takeaway },
 ];
-const related = projects.filter((item) => item.slug !== project.slug && item.status === "Existing project");
+const related = projects.filter((item) => item.slug !== project.slug);
 const recommendations = [...related.filter((item) => item.category === project.category),
   ...related.filter((item) => item.category !== project.category)].slice(0, 2);
 ---
 
 <CaseStudyLayout project={project} readingTools={Boolean(sections)}>
-  {
-    sections ? (
+  {project.release && (
+    <section class="release lab-card study-note" aria-labelledby="release-title">
+      <p class="lab-eyebrow">Release evidence</p>
+      <h2 id="release-title">{project.release.version} at a glance</h2>
+      <p>Released <time datetime={project.release.date}>December 10, 2026</time> · <a href={project.release.url}>Release notes</a> · <a href={`${project.repoUrl}/commit/${project.release.commit}`}>Verified release commit</a></p>
+      <dl class="release-metrics">
+        {project.release.metrics.map(({ label, value }) => (
+          <div><dt>{label}</dt><dd>{value}</dd></div>
+        ))}
+      </dl>
+    </section>
+  )}
+  {sections && (
       <div class="study-grid">
         {sections.map(({ id, heading, text }, i) => (
           <section class="lab-card study-note" aria-labelledby={`detail-${id}`}>
@@ -36,13 +47,7 @@ const recommendations = [...related.filter((item) => item.category === project.c
           </section>
         ))}
       </div>
-    ) : (
-      <section aria-labelledby="details-title" class="rounded-xl border border-divider bg-surface p-5">
-        <h2 id="details-title" class="text-xl font-semibold">Research plan</h2>
-        <p class="mt-2">The broader study is planned. A local pilot checks official census data for Bicol’s six provinces. Employment and poverty use different sources and will be assessed separately before any comparison is published.</p>
-      </section>
-    )
-  }
+  )}
   {project.slug === "signal" && <Gallery {...signalGallery} />}
   <section aria-labelledby="related-title" class="related">
     <SectionHeading id="related-title" title="Related work." eyebrow="Technical archive" />
@@ -60,5 +65,10 @@ const recommendations = [...related.filter((item) => item.category === project.c
   .study-note { padding: clamp(1rem,3vw,1.8rem); background: var(--surface); }
   .study-note h2, .study-note h3 { margin-block: .35rem .6rem; font: 600 clamp(1.3rem,2.5vw,1.95rem)/1.15 var(--font-display); }
   .study-note p { max-width: 62ch; }
+  .release { margin-block-end: 1rem; }
+  .release-metrics { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap: .65rem; margin-block-start: 1rem; }
+  .release-metrics div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: .8rem; border: 1px solid var(--divider); border-radius: .5rem; }
+  .release-metrics dt { font-size: .85rem; }
+  .release-metrics dd { color: var(--heading); font: 600 clamp(1.3rem,3vw,2rem)/1.25 var(--font-display); }
   .related { margin-block-start: clamp(2.5rem,5vw,4rem); border-top: 1px solid var(--divider); padding-top: clamp(1.5rem,4vw,3rem); }
 </style>

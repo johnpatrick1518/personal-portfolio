@@ -1,35 +1,44 @@
 ---
-import { type ProjectSummary } from "../data/projects";
-import { signalGallery } from "../data/visual-evidence";
-import TechnicalArt from "./TechnicalArt.astro";
+import type { ProjectSummary } from "../data/projects";
+import ProjectSchematic from "./ProjectSchematic.astro";
 
-interface Props { project: ProjectSummary; eager?: boolean }
-const { project, eager = false } = Astro.props;
-const motifs = { "computer-vision": "vision", "applied-computing": "signal", "embedded-systems": "embedded", "data-analytics": "layers" } as const;
-const [signal] = signalGallery.images;
+interface Props { project: ProjectSummary }
+const { project } = Astro.props;
 ---
 <figure class="project-visual">
-  {project.slug === "signal" ? (
-    <img src={signal.src} alt={signal.alt} width={signal.width} height={signal.height} loading={eager ? "eager" : "lazy"} decoding="async" />
-  ) : <TechnicalArt motif={motifs[project.category]} />}
-  <figcaption>{project.slug === "signal" ? "Signal screenshot / Synthetic demo data" : "Conceptual illustration"}</figcaption>
+  <ProjectSchematic variant={project.slug} />
+  <figcaption>Technical illustration</figcaption>
 </figure>
 <style>
   .project-visual {
+    --schematic-surface: #202020;
+    --schematic-ink: #fbfbfb;
+    --schematic-grid: #ffffff17;
     position: relative;
-    display: grid;
-    place-items: center;
     aspect-ratio: 2 / 1;
     overflow: clip;
     border: 1px solid var(--divider);
     border-radius: var(--radius-card);
-    background: var(--elevated);
+    background:
+      repeating-linear-gradient(90deg, transparent 0 15px, var(--schematic-grid) 15px 16px),
+      repeating-linear-gradient(0deg, transparent 0 15px, var(--schematic-grid) 15px 16px),
+      linear-gradient(145deg, var(--schematic-surface), #202020);
   }
-  .project-visual img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 50% 21%; filter: grayscale(1); }
-  .project-visual :global(svg) { width: 100%; max-height: 100%; }
-  figcaption { position: absolute; inset: auto auto .5rem .5rem; max-width: calc(100% - 1rem); padding: .28rem .48rem; background: var(--canvas); color: var(--heading); border-radius: .3rem; font: .65rem/1.45 var(--font-mono); }
-  @media (prefers-reduced-motion: no-preference) {
-    .project-visual :is(img, :global(svg)) { transition: transform var(--motion-slow) var(--ease-out); }
-    .project-visual:hover :is(img, :global(svg)) { transform: scale(1.035); }
+  :global([data-theme="dark"]) .project-visual {
+    --schematic-surface: #131313;
+    --schematic-ink: #dedede;
+    --schematic-grid: #ffffff0e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme])) .project-visual {
+      --schematic-surface: #131313;
+      --schematic-ink: #dedede;
+      --schematic-grid: #ffffff0e;
+    }
+  }
+  figcaption { position: absolute; inset: auto auto .35rem .45rem; padding: .15rem .4rem; background: var(--schematic-surface); color: var(--schematic-ink); border-radius: .25rem; font: .625rem/1.4 var(--font-mono); }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .project-visual :global(svg) { transition: transform var(--motion-slow) var(--ease-out); }
+    .project-visual:hover :global(svg) { transform: scale(1.025); }
   }
 </style>

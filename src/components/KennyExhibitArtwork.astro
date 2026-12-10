@@ -1,0 +1,21 @@
+---
+interface Props { priority?: boolean }
+const { priority = false } = Astro.props;
+---
+<figure class="exhibit-artwork">
+  <img
+    src="/research/kenny/kenny-exhibit.webp"
+    width="1672"
+    height="941"
+    loading={priority ? "eager" : "lazy"}
+    fetchpriority={priority ? "high" : "auto"}
+    decoding="async"
+    alt="Full-body illustration of KENNY’s indoor waste collection robot, showing its LiDAR, front camera, waste container, chassis, and wheels."
+  />
+  <figcaption>Conceptual visualization, not a photograph of the physical prototype.</figcaption>
+</figure>
+<style>
+  .exhibit-artwork { margin: 0; min-inline-size: 0; background: var(--surface); }
+  img { display: block; inline-size: 100%; block-size: auto; object-fit: contain; }
+  figcaption { padding: .65rem clamp(.75rem, 2vw, 1rem); font-size: .8rem; }
+</style>
