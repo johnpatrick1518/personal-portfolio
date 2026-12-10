@@ -1,0 +1,65 @@
+---
+import type { ProjectSummary } from "../data/projects";
+
+interface Props { variant: ProjectSummary["slug"] }
+const { variant } = Astro.props;
+const descriptions = {
+  "kenny-gesture-lab": "A hand landmark skeleton connected to three gesture classification outputs.",
+  "hand-gesture-recognition": "Two hand silhouettes in detection bounds with crop and alignment marks.",
+  "esp32-joystick": "An ESP32 board connected to a joystick with four directional inputs.",
+  signal: "Connected network nodes and routed signal paths around a central switch.",
+  "bicol-data-analytics": "A schematic map with geographic divisions beside a bar chart and a trend line.",
+} satisfies Record<Props["variant"], string>;
+---
+<svg viewBox="0 0 480 240" role="img" aria-label={descriptions[variant]} data-project-schematic={variant}>
+  <g class="guides">
+    <path d="M20 44V20h24m392 0h24v24M20 196v24h24m392 0h24v-24M36 120h408M240 26v188" />
+    <path d="M60 29v6m24-6v6m24-6v6m24-6v6m24-6v6m24-6v6m24-6v6m72-6v6m24-6v6m24-6v6m24-6v6m24-6v6m24-6v6m24-6v6" />
+  </g>
+  <g class="drawing">
+    {variant === "kenny-gesture-lab" && <>
+      <path class="soft" d="M86 72V53h22m89 0h22v19M86 166v19h22m89 0h22v-19" />
+      <path d="M153 165l-34-39-20-14m54 53-18-58-12-31m30 89-2-67-3-36m5 103 17-62 4-27m-21 89 35-47 12-18m-81 26 16-19 16-9 19 5 18 15" />
+      {[[153,165],[119,126],[99,112],[135,107],[123,76],[151,98],[148,62],[170,103],[174,76],[188,118],[200,100]].map(([cx, cy]) => <circle class="node" cx={cx} cy={cy} r="3.5" />)}
+      <path class="soft" d="M219 120h46m0-48v96m0-96h22m-22 48h22m-22 48h22" />
+      {[58,106,154].map((y, index) => <g><rect x="287" y={y} width="102" height="28" rx="4" /><path class="soft" d={`M302 ${y + 14}h${[49,69,36][index]}`} /><circle class="node" cx="376" cy={y + 14} r="2.5" /></g>)}
+    </>}
+    {variant === "hand-gesture-recognition" && <>
+      <path class="soft" d="M72 77V56h22m93 0h22v21M72 161v21h22m93 0h22v-21M263 77V56h22m93 0h22v21m-137 84v21h22m93 0h22v-21" />
+      <path class="soft dash" d="M88 70h105v98H88zm190 0h106v98H278z" />
+      <path d="M124 158c-5-15-11-18-19-30-3-5 0-9 4-8l17 10-2-42c0-7 8-8 9-1l5 23 1-37c1-7 9-7 10 0l2 36 4-30c1-7 9-6 9 1l-1 34 6-21c2-6 9-4 8 2l-4 35c-2 15-10 24-11 28zM311 157l-4-21-15-13c-5-5-1-11 5-8l15 8-4-31c-1-8 7-9 9-2l6 24 3-34c1-7 9-7 10 1l-1 32 13-9c10-5 20 3 18 14l-7 20-10 19z" />
+      <path class="soft" d="M222 120h35m-9-7 7 7-7 7M99 193h54m139 0h54" />
+    </>}
+    {variant === "esp32-joystick" && <>
+      <rect x="88" y="51" width="107" height="137" rx="10" />
+      <rect class="soft" x="116" y="79" width="51" height="49" rx="3" />
+      <path d="M123 67h35v-6h-27v-5m-4 96h27v25h-27zM195 120h33l37-28h20m-90 45h53l27 14h10" />
+      {[69,83,97,111,125,139,153,167].map(y => <path class="soft" d={`M94 ${y}h13m68 0h13`} />)}
+      <circle cx="331" cy="120" r="59" /><circle class="soft" cx="331" cy="120" r="40" />
+      <path class="soft" d="M331 67v106m-53-53h106" />
+      <path d="m326 84 5-6 5 6m-10 71 5 6 5-6m-42-40-6 5 6 5m74-10 6 5-6 5m-43 1 21-17" />
+      <circle class="node" cx="347" cy="103" r="10" />
+    </>}
+    {variant === "signal" && <>
+      <path class="soft" d="M93 72h59l35 38h31m-125 52h65l31-32h29m44-20h28l34-40h59m-121 60h31l31 40h59M240 96V64m0 79v42" />
+      <path d="M93 72h59l35 38h31m44 20h31l31 40h59" />
+      {[[93,72],[93,162],[240,64],[240,185],[383,70],[383,170]].map(([x,y]) => <g><circle class="soft" cx={x} cy={y} r="17" /><circle class="node" cx={x} cy={y} r="7" /></g>)}
+      <rect class="node" x="218" y="96" width="44" height="47" rx="6" /><path d="M226 120h7l4-9 6 17 4-8h7" />
+      <path class="soft" d="M116 50h29m194 99h28M110 184h26m209-136h22" />
+    </>}
+    {variant === "bicol-data-analytics" && <>
+      <path d="m81 63 17-14 19 5 11 15-4 15 14 9 14-5 19 15 5 13 22 8 13 18-7 13-15-5-5-12-18-9-19 6-13-13-15-2-11-14 3-16-16-10-17-3zm108 27 9-17 19 3 9 14-5 16-13 4-13-8zm-6 67 13 4 12 15-4 14-16-4-10-16z" />
+      <path class="soft dash" d="m99 49 4 19 20 16m-5 35 20-26m6 41 14-26 17 8m7 16 14-9" />
+      <path class="soft" d="M252 57h144v65H252zm0 81h144v48H252zm0-59h144m-144 22h144m-144 60h144" />
+      <path d="M270 112V92h15v20m13 0V73h15v39m13 0V84h15v28m13 0V66h15v46m-99 60 28-11 27 7 29-19 24-4" />
+      <circle class="node" cx="354" cy="149" r="3" />
+    </>}
+  </g>
+</svg>
+<style>
+  svg { display: block; width: 100%; height: 100%; color: var(--schematic-ink); fill: none; stroke: currentColor; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; }
+  .guides { opacity: .22; stroke-width: 1; }
+  .soft { opacity: .53; stroke-width: 1; }
+  .dash { stroke-dasharray: 3 5; }
+  .node { fill: var(--schematic-surface); }
+</style>

@@ -1,23 +1,16 @@
 ---
 import { projects, projectCategories, projectPath } from "../data/projects";
-import { signalGallery } from "../data/visual-evidence";
 import Marquee from "./Marquee.astro";
-import TechnicalArt from "./TechnicalArt.astro";
+import ProjectVisual from "./ProjectVisual.astro";
 import RollButton from "./RollButton.astro";
 
 const featured = projects.filter(({ status }) => status === "Existing project");
-const planned = projects.find(({ status }) => status === "Planned");
-const motifs = { "computer-vision": "vision", "applied-computing": "signal", "embedded-systems": "embedded", "data-analytics": "layers" } as const;
-const [signal] = signalGallery.images;
+const release = projects.find(({ release }) => release);
 ---
 <Marquee label="project archive" duration={54} variant="cards">
   {featured.map((project, i) => (
     <article class="archive-card lab-card">
-      <figure class="project-visual">
-        {project.slug === "signal"
-          ? <><img src={signal.src} alt={signal.alt} width={signal.width} height={signal.height} loading="lazy" decoding="async" /><figcaption>Synthetic demo data</figcaption></>
-          : <TechnicalArt motif={motifs[project.category]} />}
-      </figure>
+      <ProjectVisual project={project} />
       <div class="archive-copy">
         <p class="lab-eyebrow">0{i + 1} / {projectCategories[project.category]}</p>
         <h3>{project.title}</h3>
@@ -28,28 +21,27 @@ const [signal] = signalGallery.images;
     </article>
   ))}
 </Marquee>
-{planned && (
-  <aside class="planned lab-card" aria-labelledby="planned-title">
-    <div><p class="lab-eyebrow">Future experiment / Planned</p><h3 id="planned-title">{planned.title}</h3><p>{planned.summary}</p></div>
-    <RollButton label="View research plan" href={projectPath(planned.slug)} variant="secondary" icon="up-right" />
+{release && (
+  <aside class="release lab-card" aria-labelledby="archive-release-title">
+    <ProjectVisual project={release} />
+    <div class="archive-copy">
+      <p class="lab-eyebrow">{release.status} / {release.release?.version}</p>
+      <h3 id="archive-release-title">{release.title}</h3>
+      <p>{release.summary}</p>
+      <RollButton label="View live project" href={projectPath(release.slug)} variant="secondary" icon="up-right" />
+    </div>
   </aside>
 )}
 <style>
   .archive-card { min-inline-size: 0; display: flex; flex-direction: column; overflow: clip; background: var(--surface); transition: border-color var(--motion-normal); }
   .archive-card:is(:hover,:focus-within) { border-color: var(--control-border); }
   :global([data-running]) .archive-card { flex: 0 0 clamp(15rem, 28cqw, 22rem); }
-  .project-visual { position: relative; display: grid; place-items: center; overflow: clip; aspect-ratio: 2.15; border-block-end: 1px solid var(--divider); background: var(--elevated); }
-  .project-visual img { position: absolute; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 50% 24%; filter: grayscale(1); }
-  figcaption { position: absolute; inset: auto auto .5rem .5rem; padding: .2rem .45rem; border-radius: .25rem; background: var(--canvas); color: var(--heading); font: .63rem/1.3 var(--font-mono); }
-  .project-visual :is(img, :global(svg)) { transition: transform var(--motion-normal) var(--ease-out); }
   .archive-copy { display: flex; flex: 1; flex-direction: column; align-items: start; gap: .6rem; padding: clamp(.9rem, 2vw, 1.35rem); }
-  .archive-copy h3, .planned h3 { font-size: clamp(1.2rem, 2vw, 1.75rem); font-weight: 600; }
+  .archive-copy h3 { font-size: clamp(1.2rem, 2vw, 1.75rem); font-weight: 600; }
   .archive-copy > p:not(.lab-eyebrow) { font-size: .9rem; }
   .archive-copy > :global(.roll) { margin-block-start: auto; }
-  .planned { margin-block-start: 1.25rem; padding: clamp(1rem, 3vw, 1.75rem); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-style: dashed; }
-  .planned h3 { margin-block: .35rem; }
-  .planned p { max-width: 68ch; }
-  @media (prefers-reduced-motion: no-preference) {
-    .archive-card:hover .project-visual :is(img, :global(svg)) { transform: scale(1.045); }
+  .release { margin-block-start: 1.25rem; display: grid; align-items: center; overflow: clip; background: var(--surface); }
+  @media (min-width: 44rem) {
+    .release { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
   }
 </style>

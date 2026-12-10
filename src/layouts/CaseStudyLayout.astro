@@ -26,11 +26,12 @@ const { project, readingTools = false } = Astro.props;
             {project.tags.map((tag) => <li>{tag}</li>)}
           </ul>}
           <div class="editorial-actions">
+            {project.appUrl && <RollButton label="Launch Application" href={project.appUrl} icon="up-right" />}
             {project.repoUrl && <RollButton label="View repository on GitHub" href={project.repoUrl} icon="up-right" />}
             <RollButton label="Back to Work" href="/projects" variant="secondary" />
           </div>
         </div>
-        <ProjectVisual project={project} eager />
+        <ProjectVisual project={project} />
       </div>
     </header>
     <div class="lab-frame py-10 md:py-16">

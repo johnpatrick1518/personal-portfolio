@@ -8,14 +8,16 @@ export const projectCategories = {
 type ProjectCategory = keyof typeof projectCategories;
 
 export interface ProjectSummary {
-  slug: string;
+  slug: "kenny-gesture-lab" | "signal" | "esp32-joystick" | "hand-gesture-recognition" | "bicol-data-analytics";
   title: string;
   category: ProjectCategory;
   summary: string;
   tags: readonly string[];
-  status: "Existing project" | "Planned";
+  status: "Existing project" | "Released / Live";
   repoUrl?: string;
+  appUrl?: string;
   featured?: boolean;
+  release?: { version: string; date: string; commit: string; url: string; metrics: readonly { value: string; label: string }[] };
   details?: {
     problem: string;
     approach: string;
@@ -94,12 +96,38 @@ export const projects: readonly ProjectSummary[] = [
   },
   {
     slug: "bicol-data-analytics",
-    title: "Bicol Socioeconomic Data Analytics",
+    title: "Bicol Data Observatory",
     category: "data-analytics",
-    summary: "A proposed study of how population, employment, and poverty indicators vary over time and across comparable areas in Bicol.",
-    status: "Planned",
-    tags: [],
+    summary: "A live observatory for exploring socioeconomic indicators, forecasts, and scenarios on a Bicol map. Values are synthetic, not official statistics or evidence for policy decisions.",
+    status: "Released / Live",
+    appUrl: "https://bicol-data-observatory.streamlit.app",
+    repoUrl: "https://github.com/johnpatrick1518/Bicol-Data-Observatory",
+    tags: ["Python", "Pandas", "NumPy", "DuckDB", "Plotly", "Streamlit", "Shapely"],
     featured: true,
+    release: {
+      version: "V1.0.0",
+      date: "2026-12-10",
+      commit: "e88b4a1329edb8b158955d883828e28412d4339d",
+      url: "https://github.com/johnpatrick1518/Bicol-Data-Observatory/releases/tag/v1.0.0",
+      metrics: [
+        { value: "14", label: "Functional pages" },
+        { value: "9", label: "Synthetic datasets" },
+        { value: "1,624", label: "Synthetic records" },
+        { value: "45", label: "Indicators" },
+        { value: "4", label: "Forecasting models" },
+        { value: "5", label: "Scenario presets" },
+        { value: "6", label: "Provincial geometries" },
+        { value: "210", label: "Passing local regression tests" },
+        { value: "97.7%", label: "Geographic payload reduction" },
+      ],
+    },
+    details: {
+      problem: "Build an observatory for exploring socioeconomic indicators across geographic areas without presenting demonstration data as official statistics.",
+      approach: "The Streamlit interface brings mapped indicators, forecasts, and scenario presets together in dark and light themes.",
+      evidence: "The verified release passed Python 3.11 Linux CI and browser smoke checks in both themes. The 210 regression tests were run locally.",
+      limitation: "Socioeconomic values are synthetic, not evidence for real-world policy. The MIT license applies only to original software. Synthetic datasets, documentation, and branding are all rights reserved; geographic data and third-party assets keep their separate licenses.",
+      takeaway: "The observatory demonstrates an analysis workflow without implying that its example values describe real communities.",
+    },
   },
 ];
 

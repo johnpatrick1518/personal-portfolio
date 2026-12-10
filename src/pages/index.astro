@@ -2,7 +2,7 @@
 import portraitUrl from "../../public/images/portrait.webp?url";
 import Accordion from "../components/Accordion.astro";
 import HeroVisual from "../components/HeroVisual.astro";
-import KennyRobot from "../components/KennyRobot.astro";
+import KennyExhibitArtwork from "../components/KennyExhibitArtwork.astro";
 import Marquee from "../components/Marquee.astro";
 import Odometer from "../components/Odometer.astro";
 import ProcessWave from "../components/ProcessWave.astro";
@@ -80,12 +80,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         <article class="kenny lab-card">
           <div class="kenny-copy">
             <p class="lab-eyebrow">Undergraduate team research</p>
-            <h3>{kenny.name}<span aria-hidden="true">.</span></h3>
-            <p class="lead">{kenny.introduction}</p>
+            <p class="lead">{kenny.institution}</p>
             <ul class="lab-tags" aria-label="Exhibition categories">{kenny.categories.map(({ label }) => <li>{label}</li>)}</ul>
             <RollButton label="Explore KENNY" href="/research/kenny" icon="up-right" />
           </div>
-          <div class="kenny-art"><KennyRobot variant="preview" /></div>
+          <div class="kenny-art"><KennyExhibitArtwork /></div>
         </article>
       </Reveal>
     </div>
@@ -204,8 +203,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   .interest-strip { margin-block-start: 1.1rem; padding-block: .8rem; border-block-start: 1px solid var(--divider); }
   .kenny { display: grid; overflow: clip; background: var(--surface); }
   .kenny-copy { padding: clamp(1.15rem, 4vw, 3.5rem); display: grid; justify-items: start; gap: .85rem; }
-  .kenny h3 { font: 650 clamp(4.1rem, 9vw, 9rem)/.85 var(--font-display); letter-spacing: -.09em; }
-  .kenny h3 span { color: var(--muted); }
   .lead { color: var(--heading); font-size: clamp(1.05rem, 2vw, 1.45rem); line-height: 1.38; }
   .kenny-art { display: grid; min-inline-size: 0; border-block-start: 1px solid var(--divider); }
   .specialties, .journal-grid { display: grid; gap: 1rem; }
@@ -215,7 +212,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   .about-copy p + p { margin-block-start: .75rem; }
   .portrait { max-width: 29rem; }
   .portrait figure { position: relative; overflow: clip; margin: 0; background: var(--elevated); }
-  .portrait img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 6; object-fit: cover; filter: grayscale(1); transition: transform var(--motion-slow) var(--ease-out); }
+  .portrait img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 6; object-fit: cover; transition: transform var(--motion-slow) var(--ease-out); }
   .portrait figcaption { position: absolute; inset: auto 1rem 1rem auto; padding: .35rem .55rem; border-radius: .3rem; background: var(--canvas); }
   .internship { padding: 1.1rem 1.25rem; background: var(--canvas); }
   .internship h3 { margin-block: .4rem; font-size: 1.35rem; font-weight: 650; }

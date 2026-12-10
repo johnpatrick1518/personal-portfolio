@@ -10,7 +10,7 @@ const routes = {
   "/projects/signal": "Signal",
   "/projects/esp32-joystick": "ESP32 Joystick",
   "/projects/hand-gesture-recognition": "Hand Gesture Recognition",
-  "/projects/bicol-data-analytics": "Bicol Socioeconomic Data Analytics",
+  "/projects/bicol-data-analytics": "Bicol Data Observatory",
   "/research/kenny": "KENNY",
   "/resume": "Résumé",
 };
@@ -137,11 +137,18 @@ test("KENNY exhibition opens from the homepage and preserves public disclosure",
   await expect(entry).toHaveAttribute("href", "/research/kenny");
   await entry.click();
   await expect(page.getByRole("heading", { level: 1, name: "KENNY", exact: true })).toBeVisible();
-  await expect(page.getByText(/Conceptual illustration.*Not the physical prototype/)).toBeVisible();
+  const hero = page.getByRole("region", { name: "KENNY", exact: true });
+  await expect(hero.getByText("Conceptual visualization, not a photograph of the physical prototype.")).toBeVisible();
+  const artwork = hero.getByRole("img", { name: /Full-body illustration of KENNY/ });
+  await expect(artwork).toBeVisible();
+  expect(await artwork.evaluate(async image => { await image.decode(); return [image.naturalWidth, image.naturalHeight]; })).toEqual([1672, 941]);
+  const media = await request.get("/research/kenny/kenny-exhibit.webp");
+  expect(media.status()).toBe(200);
+  expect(media.headers()["content-type"]).toContain("image/webp");
   await expect(page.getByRole("heading", { name: "Case study availability" })).toBeVisible();
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, nofollow");
   await expect(page.locator('link[rel="canonical"], video, [data-gallery]')).toHaveCount(0);
-  for (const path of ["/private-research/KennyDraft.astro", "/research-data/kenny-navigation.json", "/images/kenny/prototype.webp", "/public/images/portrait.webp"]) {
+  for (const path of ["/private-research/KennyDraft.astro", "/research-data/kenny-navigation.json", "/images/kenny/prototype.webp", "/public/images/portrait.webp", "/team-einsteinium-manuscript-full.pdf", "/kenny-exhibit.png"]) {
     expect((await request.get(path)).status()).toBe(404);
   }
 
@@ -161,7 +168,17 @@ test("KENNY exhibition opens from the homepage and preserves public disclosure",
   await hardware.locator('[data-role="computing"] summary').press("Enter");
   await expect(hardware.getByText(/Interprets inputs and coordinates/)).toBeVisible();
   await tablist.getByRole("tab", { name: "Hardware" }).press("End");
-  await expect(page.getByRole("tabpanel", { name: "Mobile Application" }).getByText(/Not an application screenshot/)).toBeVisible();
+  const appPanel = page.getByRole("tabpanel", { name: "Mobile Application" });
+  await expect(appPanel.getByText(/screens are static images/)).toBeVisible();
+  await expect(appPanel.getByRole("img", { name: /Full-body illustration of KENNY/ })).toBeVisible();
+  for (const [id, width] of [["welcome", 324], ["dashboard", 323]]) {
+    const screen = appPanel.locator(`[data-kenny-app-screen="${id}"]`);
+    await screen.scrollIntoViewIfNeeded();
+    expect(await screen.evaluate(async img => {
+      await img.decode();
+      return [img.naturalWidth, img.naturalHeight, getComputedStyle(img).objectFit];
+    })).toEqual([width, 723, "contain"]);
+  }
   for (const colorScheme of ["light", "dark"]) {
     await page.emulateMedia({ colorScheme });
     for (const width of [320, 360, 375, 390, 768, 1024, 1440, 1920]) {
@@ -290,7 +307,13 @@ test("public route, metadata, asset and link audit", async ({ page, request, bas
     await expect(page.getByRole("heading", { level: 1, name: title, exact: true })).toHaveCount(1);
     await expect(page.locator("head title")).not.toBeEmpty();
     expect(await page.locator('meta[name="description"]').getAttribute("content")).not.toBe("");
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, nofollow");
+    const canonical = page.locator('link[rel="canonical"]');
+    if (process.env.PORTFOLIO_PUBLIC_URL && route !== "/research/kenny") {
+      await expect(canonical).toHaveAttribute("href", new RegExp(`^${process.env.PORTFOLIO_PUBLIC_URL.replaceAll(".", "\\.")}/`));
+      await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    } else {
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, nofollow");
+    }
     const items = await page.evaluate(() => [...document.querySelectorAll("a[href], img[src]")].map(el => {
       if (el instanceof HTMLImageElement) return el.src;
       return el.href;
@@ -310,6 +333,10 @@ test("public route, metadata, asset and link audit", async ({ page, request, bas
   }
   expect([...external].sort()).toEqual([
     "https://github.com/johnpatrick1518",
+    "https://bicol-data-observatory.streamlit.app/",
+    "https://github.com/johnpatrick1518/Bicol-Data-Observatory",
+    "https://github.com/johnpatrick1518/Bicol-Data-Observatory/commit/e88b4a1329edb8b158955d883828e28412d4339d",
+    "https://github.com/johnpatrick1518/Bicol-Data-Observatory/releases/tag/v1.0.0",
     "https://github.com/johnpatrick1518/KENNY-YOLO",
     "https://github.com/johnpatrick1518/Kenny-YOLOv8-Hand-Gesture",
     "https://github.com/johnpatrick1518/joystick",
