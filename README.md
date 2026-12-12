@@ -4,7 +4,7 @@
 
 ## Overview
 
-A responsive Astro, TypeScript and Tailwind CSS portfolio showcasing AI, applied computing research, robotics and data analytics. V2.1 introduces a futuristic monochromatic design, custom technical illustrations, full-color portrait, approved KENNY artwork and actual static mobile application screenshots. The repository remains private; the website is public on Vercel.
+A responsive Astro, TypeScript and Tailwind CSS portfolio showcasing AI, applied computing research, robotics and data analytics. V2.1 introduces a futuristic monochromatic design, custom technical illustrations, full-color portrait, approved KENNY artwork and actual static mobile application screenshots. The source repository is public on GitHub; the website is deployed on Vercel.
 
 ## Featured projects
 
